@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Физ-квиз 8</title>
+<meta name="claude:search" content="Командная викторина по физике для 8 класса: около 30 тем — от теплопередачи и КПД теплового двигателя до закона Ома и линз. На одном экране ведущий отмечает темы, сложность, режим (своя игра с табло, колесо или тест) и команды; команды по очереди отвечают, получают баллы и штрафы. Есть редактор своих тем и вопросов. Яркий синий экран, похоже на школьную «Свою игру» или квиз-шоу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0e26);--card:light-dark(#ffffff,#151b44);--zone:light-dark(#eef2ff,#121839);
+--ink:light-dark(#0e1330,#eef1ff);--mut:light-dark(#555d86,#a9b1de);--line:light-dark(#d6ddff,#2a346f);
+--blue:light-dark(#2343e0,#2240cc);--deep:light-dark(#1630b0,#13238c);--hi:light-dark(#2343e0,#93a6ff);
+--acc:#ff5a36;--ok:#12a568;--sun:#ffd23f;--h:"Unbounded",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0 0 .55em}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(20px,2.4vw,26px);font-weight:600}
+h3{font-size:18px;font-weight:600;margin-top:24px}
+p{margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+svg{display:block}
+
+header{background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px var(--h)}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:6px}
+.nav button{min-height:44px;padding:6px 18px;border-radius:999px;border:0;background:rgb(255 255 255/.13);color:#fff;font-weight:700}
+.nav button[aria-current=true]{background:#fff;color:#1630b0}
+
+.blue{background:var(--blue);color:#fff}
+.zone{background:var(--zone)}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.art{width:100%;height:auto;max-height:400px}
+@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}.art{max-height:260px}}
+.kick{font-weight:700;color:var(--sun)}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:56ch;opacity:.93}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.stats b{font:800 30px/1.1 var(--h);display:block}
+
+.steps{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.steps span{padding:6px 14px;border-radius:999px;background:var(--zone);color:var(--mut);font-weight:700;font-size:14px}
+.steps .on{background:var(--blue);color:#fff}
+.rowh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:34px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card);min-height:64px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--hi)}
+.opt svg{flex:none;width:32px;height:32px;color:var(--hi)}
+.opt b{display:block;font-size:17px;line-height:1.3}
+.opt small{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:3px}
+.opt em{margin-left:auto;font-style:normal;font-weight:700;color:var(--mut);font-size:14px;white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--hi);background:var(--zone);box-shadow:inset 0 0 0 1px var(--hi)}
+.dots{flex:none;display:flex;gap:4px;padding-top:6px}
+.dots i{width:10px;height:22px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--acc)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ok{background:var(--ok)}
+.btn.w{background:#fff;color:#1630b0}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.link{background:none;border:0;color:var(--hi);font-weight:700;min-height:44px;padding:0 6px}
+.link.red{color:light-dark(#c23b1a,#ff9b82)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;margin-top:26px}
+
+input,select,textarea{font-size:16px;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);width:100%}
+textarea{resize:vertical}
+input[type=radio]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ok)}
+.fld{display:block;margin-bottom:16px;font-weight:700}
+.fld select,.fld input,.fld textarea{margin-top:6px;font-weight:400}
+.fld small{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:4px}
+.trow,.prow,.orow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sw{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.x{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.x:disabled{opacity:.35}
+.prow input[type=number]{width:104px;flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.sum{margin-top:30px;padding:16px 18px;border-radius:16px;background:var(--zone);font-weight:500}
+.err{color:light-dark(#c23b1a,#ff9b82);font-weight:700;min-height:1.5em;margin:6px 0 0}
+
+.gbar{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.turn{display:flex;gap:12px;align-items:center;background:#fff;color:#0e1330;padding:6px 20px 6px 6px;border-radius:999px}
+.turn small{display:block;font-size:13px;color:#555d86;line-height:1.2}
+.turn b{font:800 18px/1.2 var(--h)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--h);color:#0e1330}
+.ginfo{flex:1;opacity:.92}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:22px;align-items:start}
+.score{display:flex;flex-direction:column;gap:10px}
+@media(max-width:860px){.gg{grid-template-columns:minmax(0,1fr)}.score{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}}
+.tc{display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:rgb(255 255 255/.11)}
+.tc.cur{background:#fff;color:#0e1330}
+.tn{flex:1}
+.tn b{display:block;line-height:1.2;overflow-wrap:break-word}
+.tn small{opacity:.78;font-size:13px}
+.sc{font:800 24px var(--h)}
+.pb{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:rgb(255 255 255/.16);color:inherit;font-size:20px;font-weight:700}
+.tc.cur .pb{background:#e6ebff}
+
+.board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.bh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px 4px;background:var(--deep);border-radius:12px;min-height:64px;font:600 13px/1.15 var(--h)}
+.bh svg{width:26px;height:26px;color:var(--sun)}
+@media(max-width:640px){.bh span{display:none}}
+.cl{min-height:clamp(56px,9vw,84px);border-radius:12px;border:0;background:#fff;color:#1630b0;font:800 clamp(16px,2.4vw,28px) var(--h);box-shadow:0 4px 0 #0f22a0;transition:transform .12s}
+.cl:hover{transform:translateY(-2px)}
+.cl.done{background:rgb(255 255 255/.08);box-shadow:none;display:grid;place-items:center;color:rgb(255 255 255/.6)}
+.cl.done .av{width:34px;height:34px;font-size:14px}
+
+.qcard{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 var(--deep)}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--zone);color:var(--hi);font-weight:700;font-size:14px;margin:0 6px 4px 0}
+.val{font:800 22px var(--h);color:var(--acc)}
+.tnum{font:800 22px var(--h)}
+.tm{height:10px;border-radius:99px;background:var(--zone);margin-top:14px;overflow:hidden}
+#tbar{height:100%;background:var(--acc);transition:width 1s linear}
+.qtext{font:600 clamp(20px,2.6vw,30px)/1.3 var(--h);margin:20px 0 24px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.ans{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;min-height:62px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:17px;font-weight:500;color:var(--ink)}
+.ans:hover:not(:disabled){border-color:var(--hi)}
+.ans:disabled{cursor:default}
+.ans .L{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--blue);color:#fff;font:800 15px var(--h)}
+.ans.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.ans.right .L{background:var(--ok)}
+.ans.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.ans.wrong .L{background:var(--acc)}
+.res{margin-top:18px;padding:14px 16px;border-radius:14px;font-weight:700;font-size:17px}
+.res.good{background:color-mix(in srgb,var(--ok) 16%,transparent);color:light-dark(#0b7a4b,#5fe0a6)}
+.res.bad{background:color-mix(in srgb,var(--acc) 16%,transparent);color:light-dark(#b8361a,#ff9b82)}
+.qact{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:18px}
+.qact small{color:var(--mut)}
+
+.ready{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(24px,5vw,56px);text-align:center;box-shadow:0 10px 0 var(--deep)}
+.ready p{color:var(--mut);font-weight:700}
+.wheelbox{display:grid;justify-items:center;gap:18px}
+.wheel{position:relative;width:min(100%,430px);aspect-ratio:1}
+#wrot{width:100%;height:100%}
+#wrot svg{width:100%;height:100%}
+.ptr{position:absolute;left:50%;top:-8px;width:38px;height:46px;transform:translateX(-50%);background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.hub{position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;border:0;background:#fff;color:#1630b0;font:800 clamp(13px,2.2vw,17px) var(--h);box-shadow:0 5px 0 #0f22a0}
+.hub:disabled{opacity:.8;cursor:wait}
+.wmsg{font-size:18px;text-align:center;max-width:46ch;margin:0}
+
+.log{display:grid;gap:6px;list-style:none;padding:0;margin:0}
+.log li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--zone)}
+.log .dt{margin-left:auto;font:800 16px var(--h);white-space:nowrap}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.pos{color:light-dark(#0b7a4b,#5fe0a6)}.neg{color:light-dark(#b8361a,#ff9b82)}
+.muted{color:var(--mut)}
+
+.ov{position:fixed;inset:0;background:rgb(8 12 40/.62);display:grid;place-items:center;padding:16px;z-index:10;overflow-y:auto}
+.md{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);width:min(100%,580px);max-height:calc(100% - 8px);overflow:auto}
+.presets{display:grid;gap:8px;margin:12px 0 18px}
+.presets .opt{min-height:52px;align-items:center;padding:10px 14px}
+.presets .opt b{color:var(--acc);font-family:var(--h);min-width:4.2em}
+.f2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px}
+
+.endg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:760px){.endg{grid-template-columns:minmax(0,1fr)}}
+.pod{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;align-items:end;height:clamp(240px,40vw,360px)}
+.pc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;text-align:center}
+.pc b{line-height:1.2;overflow-wrap:break-word;max-width:100%}
+.blk{width:100%;border-radius:14px 14px 0 0;background:#fff;color:#1630b0;display:grid;justify-items:center;align-content:start;padding-top:12px;font:800 clamp(22px,3vw,34px) var(--h)}
+.blk small{font:600 14px "Golos Text",sans-serif;color:#555d86}
+.cup{width:64px;height:64px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{font-family:var(--h);font-weight:800}
+.tw{overflow-x:auto}
+
+.cov{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:4px;max-width:640px;margin:18px 0 6px;font-size:14px}
+.cov div{padding:6px 10px;background:rgb(255 255 255/.12);border-radius:8px}
+.cov .hd{background:none;font-weight:700;opacity:.85}
+.cov .lo{background:var(--acc);font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:12px}
+.qi{display:flex;gap:6px 14px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qi>div:first-child{flex:1 1 380px}
+.qi p{margin:4px 0 2px;font-weight:600}
+.qi small{color:var(--mut)}
+.d1{background:light-dark(#dcf5ea,#123a2c);color:light-dark(#0b7a4b,#5fe0a6)}
+.d2{background:light-dark(#fff3cc,#3b3214);color:light-dark(#8a6400,#ffd23f)}
+.d3{background:light-dark(#ffe2da,#40201a);color:light-dark(#b8361a,#ff9b82)}
+footer{padding:22px max(5vw,16px);background:var(--deep);color:rgb(255 255 255/.85);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin-bottom:34px}
+.grp{background:var(--zone);border-radius:18px;padding:16px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gh svg{width:28px;height:28px;color:var(--hi);flex:none}
+.gh b{flex:1;font:600 16px/1.25 var(--h)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:15px;line-height:1.25;text-align:left}
+.chip:hover{border-color:var(--hi)}
+.chip i{font-style:normal;font-size:13px;color:var(--mut);font-weight:700}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed=true] i{color:rgb(255 255 255/.8)}
+.chip.add{border-style:dashed;color:var(--hi);background:transparent}
+.tgl{flex:none;background:var(--card);border:2px solid var(--line);border-radius:999px;min-height:44px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--hi)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.board{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(5,minmax(0,1fr));gap:8px}
+.bh{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 12px;min-height:56px;font:600 14px/1.25 var(--h);text-align:left}
+.bh svg{width:24px;height:24px;flex:none}
+.cl{min-height:clamp(52px,7vw,72px)}
+@media(max-width:640px){.brow{grid-template-columns:repeat(5,minmax(0,1fr))}.bh{grid-column:1/-1;min-height:44px}.bh span{display:inline}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs button{min-height:44px;padding:6px 18px;border-radius:999px;border:0;background:rgb(255 255 255/.14);color:#fff;font-weight:700}
+.tabs button[aria-current=true]{background:#fff;color:#1630b0}
+.tg{margin-bottom:28px}
+.ti{display:flex;gap:6px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.ok-msg{color:light-dark(#0b7a4b,#5fe0a6);font-weight:700;margin:0 0 10px}
+.top2{padding-block:clamp(18px,3vw,32px)}
+.tw2{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tw2 h1{margin-bottom:.3em}.tw2 .lead{margin:0}
+.tw2 .art{width:260px;height:auto;max-height:none;flex:none}
+@media(max-width:700px){.tw2 .art{display:none}}
+.setg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.setg{grid-template-columns:minmax(0,1fr)}}
+.setg h2{margin-top:28px}.setg>div>h2:first-child,.setg .rowh h2{margin-top:0}
+details.grp{background:var(--zone);border-radius:16px;margin-bottom:8px;padding:0}
+details summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px 6px 6px;cursor:pointer;border-radius:16px}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{background:color-mix(in srgb,var(--hi) 7%,transparent)}
+.gn{display:flex;align-items:center;gap:10px;flex:1}
+.gn svg{width:24px;height:24px;color:var(--hi);flex:none}
+.gn b{font-weight:700;line-height:1.25}
+.cnt{color:var(--mut);font-size:14px;font-weight:700;white-space:nowrap}
+.chev{color:var(--mut);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.ckb{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--mut);display:grid;place-items:center;background:var(--card);font-weight:800;color:var(--hi)}
+.ck.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ck.part{border-color:var(--hi)}
+details.grp .chips{padding:4px 14px 16px 14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:10px 6px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;font-size:16px;line-height:1.2;text-align:center}
+.seg button:hover{border-color:var(--hi)}
+.seg svg{width:24px;height:24px;color:var(--hi);margin-bottom:2px}
+.seg small{font-weight:500;color:var(--mut);font-size:13px}
+.seg [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg [aria-pressed=true] small,.seg [aria-pressed=true] svg{color:rgb(255 255 255/.88)}
+.fld.inl{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+.fld.inl select{width:auto;margin:0}
+details.more{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.more summary{padding:6px 0;font-weight:700;flex-wrap:wrap;gap:4px 8px}
+details.more summary .muted{font-weight:400;font-size:14px;flex:1}
+details.more[open]{padding-bottom:16px}
+.gobar{position:sticky;bottom:0;z-index:5;background:var(--deep);color:#fff;padding:12px max(5vw,16px);box-shadow:0 -6px 20px rgb(8 12 40/.25)}
+.gobar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.gobar .err{color:#ffb4a1;min-height:0;margin:2px 0 0;font-size:14px}
+.gobar .btn{min-width:200px;font-size:18px}
+@media(max-width:500px){.gobar .btn{width:100%}}
+.pb{width:auto;padding:0 12px;font-size:14px}
+.small2{margin-top:28px;font-size:15px}
+.small2 .link{min-height:44px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="5.5"/><ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="3" fill="#ff5a36" stroke="none"/></svg>Физ-квиз 8</div>
+  <nav class="nav"><button data-a="nav" data-v="game">Игра</button><button data-a="nav" data-v="editor">Вопросы</button></nav>
+</header>
+<main id="app"><section class="band"><p>Загрузка игры…</p></section></main>
+<div id="modal"></div>
+<footer>Физ-квиз 8 — командная викторина по физике для 8 класса. Вопросы и настройки хранятся в этом браузере.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ic=p=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+
+/* Разделы курса и их значки */
+const GROUPS=[
+ {n:'Тепловые явления',ic:'<path d="M11 5a3 3 0 0 1 6 0v11.5a5.5 5.5 0 1 1-6 0z"/><path d="M14 11v9"/>'},
+ {n:'Агрегатные состояния и двигатели',ic:'<path d="M14 3.5c4.5 6 7.5 9.6 7.5 13.5a7.5 7.5 0 0 1-15 0c0-3.9 3-7.5 7.5-13.5z"/><path d="M10.5 17.5a3.5 3.5 0 0 0 3.5 3.5"/>'},
+ {n:'Электрические явления',ic:'<path d="M16 3 6 16h7l-2 9 11-13h-7z"/>'},
+ {n:'Электромагнитные явления',ic:'<path d="M6 5h5.5v9a2.5 2.5 0 0 0 5 0V5H22v9a8 8 0 0 1-16 0z"/><path d="M6 9h5.5M16.5 9H22"/>'},
+ {n:'Световые явления',ic:'<path d="M14 3.5a7 7 0 0 0-4 12.8V19h8v-2.7a7 7 0 0 0-4-12.8z"/><path d="M10.5 22.5h7"/>'}];
+const STAR='<path d="M14 3.5l3 6.6 7.2.7-5.4 4.8 1.6 7.1L14 19l-6.4 3.7 1.6-7.1-5.4-4.8 7.2-.7z"/>';
+const gIcon=g=>(GROUPS.find(x=>x.n===g)||{ic:STAR}).ic;
+const [G1,G2,G3,G4,G5]=GROUPS.map(g=>g.n);
+const BTOPICS=[
+ ['temp','Тепловое движение и температура',G1],['inner','Внутренняя энергия',G1],['transfer','Виды теплопередачи',G1],['heatq','Количество теплоты и теплоёмкость',G1],['fuel','Энергия топлива',G1],
+ ['melt','Плавление и кристаллизация',G2],['evap','Испарение и конденсация',G2],['boil','Кипение и парообразование',G2],['humid','Влажность воздуха',G2],['engine','Тепловой двигатель',G2],['eff','КПД теплового двигателя',G2],
+ ['charge','Электризация и заряд',G3],['atom','Строение атома',G3],['current','Электрический ток и сила тока',G3],['volt','Напряжение',G3],['ohm','Сопротивление и закон Ома',G3],['circuit','Соединение проводников',G3],['power','Работа и мощность тока',G3],['joule','Закон Джоуля–Ленца',G3],
+ ['magfield','Магнитное поле тока',G4],['emag','Электромагниты',G4],['magnets','Постоянные магниты и поле Земли',G4],['motor','Электродвигатель',G4],
+ ['lightsrc','Источники и распространение света',G5],['reflect','Отражение света и зеркала',G5],['refract','Преломление света',G5],['lens','Линзы и оптическая сила',G5],['image','Изображения в линзах',G5],['eye','Глаз и оптические приборы',G5]];
+const builtTopics=()=>BTOPICS.map(([id,n,g])=>({id,n,g}));
+const OLDMAP={heat:'heatq',state:'melt',elec:'current',mag:'magfield',light:'lightsrc'};
+
+const DIFF={1:{n:'Лёгкий',p:100,s:'Определения, единицы, приборы'},2:{n:'Средний',p:200,s:'Формулы и объяснение явлений'},3:{n:'Сложный',p:300,s:'Расчётные задачи и «почему?»'}};
+const MODES={
+ jeo:{n:'Своя игра',s:'Табло «тема × цена»: команда сама выбирает клетку. Игра идёт, пока табло не опустеет.',ic:'<path d="M4 5h6v5H4zM11 5h6v5h-6zM18 5h6v5h-6zM4 12h6v5H4zM11 12h6v5h-6zM18 12h6v5h-6zM4 19h6v5H4zM11 19h6v5h-6zM18 19h6v5h-6z" stroke-width="1.8"/>'},
+ wheel:{n:'Колесо',s:'Колесо решает цену вопроса — от 100 до 1000. Есть секторы «штраф» и «пропуск хода».',ic:'<circle cx="14" cy="14" r="10.5"/><path d="M14 3.5v21M3.5 14h21M6.6 6.6l14.8 14.8M21.4 6.6 6.6 21.4"/>'},
+ test:{n:'Тест',s:'Вопросы с вариантами ответа по очереди каждой команде. Цена зависит от сложности.',ic:'<rect x="4" y="4" width="20" height="20" rx="4"/><path d="m8.5 14 4 4 7-8"/>'}};
+const COLORS=['#ff5a36','#1ea7ff','#ffc21a','#14b87a','#b65cff','#ff4fa3','#7a8bff','#00c2c7'];
+const SECT=[{v:100},{v:300},{k:'pen',v:100},{v:200},{v:500},{k:'skip'},{v:400},{v:200},{v:1000},{v:300}];
+const SCOL=['#ff5a36','#ffd23f','#14b87a','#1ea7ff','#ff8fc0','#9fe3c4','#ffb199','#7fd0ff'];
+
+/* Банк вопросов: «сложность|вопрос|верный ответ|неверный|неверный|неверный» */
+const RAW={
+temp:[
+'1|Каким прибором измеряют температуру?|Термометром|Барометром|Манометром|Динамометром',
+'1|Как называют беспорядочное движение частиц, из которых состоят тела?|Тепловым движением|Механическим движением|Равномерным движением|Колебательным движением',
+'2|Как меняется скорость движения молекул при повышении температуры?|Увеличивается|Уменьшается|Не меняется|Становится равной нулю',
+'2|Почему в горячей воде чай заваривается быстрее, чем в холодной?|Молекулы горячей воды движутся быстрее, и диффузия идёт быстрее|Горячая вода легче|В горячей воде меньше молекул|Горячая вода плотнее',
+'3|Чему равна температура 0 °C по шкале Кельвина?|273 К|0 К|100 К|−273 К',
+'3|Почему нельзя говорить о температуре одной молекулы?|Температура описывает движение множества частиц|Молекула слишком мала для термометра|У молекулы нет энергии|Молекула всегда холодная'],
+inner:[
+'1|Что происходит с внутренней энергией тела при нагревании?|Увеличивается|Уменьшается|Не меняется|Становится равной нулю',
+'1|Из чего складывается внутренняя энергия тела?|Из кинетической и потенциальной энергии его частиц|Из энергии движения тела целиком|Из массы тела|Из энергии света',
+'2|Какими двумя способами можно изменить внутреннюю энергию тела?|Совершением работы и теплопередачей|Только нагреванием|Изменением массы и формы|Движением и остановкой',
+'2|Почему нагревается напильник, когда им обрабатывают деталь?|Совершается работа против сил трения|Деталь отдаёт ему тепло|Его нагревает воздух|Он поглощает свет',
+'3|Зависит ли внутренняя энергия тела от его скорости и высоты над Землёй?|Нет, она зависит от движения и взаимодействия частиц|Да, растёт с высотой|Да, растёт со скоростью|Да, от обоих',
+'3|Почему при быстром накачивании шины нагревается насос?|При сжатии воздуха совершается работа и его внутренняя энергия растёт|Резина выделяет тепло|Насос нагревает солнце|Воздух в шине изначально горячий'],
+transfer:[
+'1|Какой вид теплопередачи возможен в вакууме?|Излучение|Теплопроводность|Конвекция|Никакой',
+'1|Какой из материалов лучше всего проводит тепло?|Медь|Дерево|Воздух|Пенопласт',
+'1|Как тёплый воздух от батареи распространяется по комнате?|Конвекцией|Только излучением|Теплопроводностью стен|Никак не распространяется',
+'2|Почему тёмная одежда на солнце нагревается сильнее светлой?|Она лучше поглощает излучение|Она лучше проводит тепло|Она тяжелее|Она хуже пропускает воздух',
+'2|Почему батареи отопления ставят внизу, у пола?|Тёплый воздух поднимается и перемешивает воздух во всей комнате|Так удобнее их красить|Внизу холоднее стены|Так меньше расход воды',
+'3|Почему двойные оконные рамы хорошо сохраняют тепло?|Воздух между стёклами плохо проводит тепло|Стекло отражает всё тепло|Двойное стекло в 2 раза толще|Рамы сами излучают тепло',
+'3|Почему в твёрдых телах невозможна конвекция?|Их частицы не могут свободно перемещаться|Твёрдые тела не нагреваются|В них нет молекул|Они не пропускают излучение'],
+heatq:[
+'1|В каких единицах измеряют количество теплоты?|Джоуль (Дж)|Ватт (Вт)|Кельвин (К)|Ньютон (Н)',
+'1|Что показывает удельная теплоёмкость вещества?|Сколько теплоты нужно, чтобы нагреть 1 кг вещества на 1 °C|Сколько теплоты выделяет 1 кг вещества при сгорании|Температуру плавления вещества|Массу 1 м³ вещества',
+'2|Чему равна удельная теплоёмкость воды?|4200 Дж/(кг·°C)|420 Дж/(кг·°C)|2100 Дж/(кг·°C)|1000 Дж/(кг·°C)',
+'2|По какой формуле считают теплоту, нужную для нагревания тела?|Q = cm(t₂ − t₁)|Q = qm|Q = λm|Q = Lm',
+'2|Сколько теплоты нужно, чтобы нагреть 1 кг воды на 1 °C?|4200 Дж|1 Дж|420 Дж|42 000 Дж',
+'3|Сколько теплоты нужно, чтобы нагреть 2 кг воды от 20 °C до 70 °C?|420 кДж|210 кДж|84 кДж|840 кДж',
+'3|Медный и алюминиевый бруски одинаковой массы получили одинаковое количество теплоты. Какой нагреется сильнее?|Медный|Алюминиевый|Одинаково|Зависит от формы брусков',
+'3|Смешали 1 кг воды при 20 °C и 1 кг воды при 80 °C. Какой будет температура смеси без потерь тепла?|50 °C|60 °C|40 °C|100 °C',
+'3|Кирпич массой 2 кг остыл на 10 °C и отдал 17,6 кДж. Какова удельная теплоёмкость кирпича?|880 Дж/(кг·°C)|1760 Дж/(кг·°C)|440 Дж/(кг·°C)|8800 Дж/(кг·°C)'],
+fuel:[
+'1|В каких единицах измеряют удельную теплоту сгорания топлива?|Дж/кг|Дж/(кг·°C)|Вт|Н/кг',
+'1|Какое из веществ является топливом?|Природный газ|Вода|Песок|Стекло',
+'2|Что показывает удельная теплота сгорания топлива?|Сколько теплоты выделяется при полном сгорании 1 кг топлива|Температуру пламени|Сколько топлива нужно, чтобы нагреть 1 кг воды|Скорость сгорания топлива',
+'2|По какой формуле считают теплоту, выделяющуюся при сгорании топлива?|Q = qm|Q = cm(t₂ − t₁)|Q = λm|Q = UIt',
+'3|При сгорании 0,5 кг топлива выделилось 23 МДж. Какова удельная теплота сгорания?|46 МДж/кг|11,5 МДж/кг|23 МДж/кг|4,6 МДж/кг',
+'3|Сколько теплоты выделится при полном сгорании 2 кг каменного угля? (q = 27 МДж/кг)|54 МДж|13,5 МДж|27 МДж|29 МДж',
+'3|Удельная теплота сгорания бензина 46 МДж/кг, сухих дров — 10 МДж/кг. Во сколько раз больше теплоты даст 1 кг бензина?|В 4,6 раза|В 36 раз|В 10 раз|Одинаково'],
+melt:[
+'1|Как называется переход вещества из твёрдого состояния в жидкое?|Плавление|Кристаллизация|Испарение|Конденсация',
+'1|Как называется переход вещества из жидкого состояния в твёрдое?|Кристаллизация|Плавление|Испарение|Конденсация',
+'1|При какой температуре плавится лёд при нормальном давлении?|0 °C|−10 °C|4 °C|100 °C',
+'2|Меняется ли температура льда во время плавления?|Нет, остаётся постоянной|Растёт|Падает|Сначала растёт, потом падает',
+'2|По какой формуле считают теплоту, нужную для плавления тела?|Q = λm|Q = cm(t₂ − t₁)|Q = qm|Q = UIt',
+'3|Сколько теплоты нужно, чтобы расплавить 2 кг льда при 0 °C? (λ = 340 кДж/кг)|680 кДж|170 кДж|340 кДж|6800 кДж',
+'3|Сколько теплоты выделится при кристаллизации 3 кг жидкого свинца при температуре плавления? (λ = 25 кДж/кг)|75 кДж|25 кДж|8,3 кДж|750 кДж'],
+evap:[
+'1|Как называется переход пара в жидкость?|Конденсация|Испарение|Плавление|Кипение',
+'1|При какой температуре происходит испарение?|При любой температуре|Только при 100 °C|Только выше 50 °C|Только на солнце',
+'2|Почему после купания на ветру становится холодно?|Испарение воды с кожи уносит энергию|Ветер холоднее воды|Вода нагревает воздух|Кожа отражает тепло',
+'2|От чего НЕ зависит скорость испарения жидкости?|От массы сосуда|От температуры жидкости|От площади поверхности|От наличия ветра',
+'3|Почему при испарении жидкость охлаждается?|Её покидают самые быстрые молекулы|Испарение уносит массу, но не энергию|Пар холоднее воздуха|Жидкость отдаёт тепло сосуду',
+'3|Почему запотевают очки, когда человек с мороза входит в тёплую комнату?|Водяной пар конденсируется на холодных стёклах|Стёкла испаряют воду|На стёклах тает лёд|Стёкла сами выделяют влагу'],
+boil:[
+'1|При какой температуре кипит вода при нормальном атмосферном давлении?|100 °C|0 °C|80 °C|120 °C',
+'1|Как называется бурное парообразование по всему объёму жидкости с пузырьками пара?|Кипение|Испарение|Конденсация|Плавление',
+'2|Меняется ли температура воды во время кипения?|Нет, остаётся постоянной|Растёт|Падает|Сначала падает, потом растёт',
+'2|По какой формуле считают теплоту, нужную для превращения жидкости в пар?|Q = Lm|Q = λm|Q = qm|Q = cm(t₂ − t₁)',
+'3|Сколько теплоты нужно, чтобы превратить в пар 0,5 кг воды при 100 °C? (L = 2,3 МДж/кг)|1,15 МДж|4,6 МДж|2,3 МДж|0,23 МДж',
+'3|Почему высоко в горах вода закипает ниже 100 °C?|Там ниже атмосферное давление|Там холоднее воздух|Там чище вода|Там сильнее ветер'],
+humid:[
+'1|Каким прибором измеряют влажность воздуха?|Психрометром (гигрометром)|Термометром|Барометром|Амперметром',
+'1|Что такое роса?|Капли воды, сконденсировавшиеся из воздуха при охлаждении|Капли дождя|Растаявший снег|Вода, выступившая из почвы',
+'2|Почему мокрое бельё быстрее сохнет в сухую погоду?|Испарение идёт быстрее, когда в воздухе мало пара|Сухой воздух всегда теплее|В сухую погоду нет ветра|Бельё становится легче',
+'2|Как называют температуру, при которой водяной пар в воздухе становится насыщенным?|Точкой росы|Точкой кипения|Точкой плавления|Абсолютным нулём',
+'3|Что означает относительная влажность воздуха 100 %?|Воздух насыщен водяным паром|В воздухе нет ничего, кроме воды|Идёт дождь|Температура равна 100 °C',
+'3|Почему влажный термометр психрометра показывает меньше, чем сухой?|С влажной ткани испаряется вода и охлаждает его|Влажный термометр неисправен|Вода всегда холоднее воздуха|Влажный термометр висит в тени'],
+engine:[
+'1|Что такое тепловой двигатель?|Машина, превращающая внутреннюю энергию топлива в механическую работу|Машина, которая нагревает воду|Прибор для измерения теплоты|Электрический обогреватель',
+'1|Какой из двигателей является тепловым?|Двигатель внутреннего сгорания|Электродвигатель|Ветряк|Водяное колесо',
+'2|Как называется такт двигателя внутреннего сгорания, когда совершается полезная работа?|Рабочий ход|Впуск|Сжатие|Выпуск',
+'2|Какие такты есть у четырёхтактного двигателя внутреннего сгорания?|Впуск, сжатие, рабочий ход, выпуск|Нагрев, кипение, охлаждение, выпуск|Зажигание, торможение, разгон, остановка|Впуск, выпуск, впуск, выпуск',
+'2|Что вращает пар в паровой турбине?|Диск с лопатками на валу|Поршень|Колёса автомобиля|Магнит',
+'3|В каком такте ДВС оба клапана закрыты, а поршень движется вверх, сжимая горючую смесь?|Сжатие|Впуск|Выпуск|Рабочий ход',
+'3|Какую главную экологическую проблему создают тепловые двигатели?|Загрязнение воздуха выхлопными газами|Радиоактивное излучение|Размагничивание Земли|Уменьшение количества воды в океане'],
+eff:[
+'1|Может ли КПД теплового двигателя быть равен 100 %?|Нет, он всегда меньше 100 %|Да, у новых двигателей|Да, если топлива много|Да, зимой',
+'1|В чём выражают КПД?|В процентах или долях единицы|В джоулях|В ваттах|В градусах',
+'2|Что такое КПД теплового двигателя?|Доля полученной теплоты, превращённая в полезную работу|Скорость вращения вала|Мощность двигателя|Расход топлива за час',
+'2|По какой формуле находят КПД теплового двигателя?|η = Aп / Q · 100 %|η = Q / Aп · 100 %|η = Aп · Q|η = Q − Aп',
+'3|Двигатель получил 100 кДж теплоты и совершил полезную работу 25 кДж. Каков его КПД?|25 %|75 %|4 %|40 %',
+'3|КПД двигателя 30 %. Какую полезную работу он совершит, получив от топлива 200 кДж?|60 кДж|140 кДж|30 кДж|600 кДж',
+'3|Двигатель совершил работу 23 МДж, израсходовав 2 кг бензина (q = 46 МДж/кг). Каков КПД?|25 %|50 %|23 %|12,5 %'],
+charge:[
+'1|Как взаимодействуют одноимённые заряды?|Отталкиваются|Притягиваются|Не взаимодействуют|Уничтожают друг друга',
+'1|Каким прибором обнаруживают электрический заряд?|Электроскопом|Амперметром|Барометром|Термометром',
+'2|Что происходит при электризации трением?|Электроны переходят с одного тела на другое|Протоны переходят между телами|Появляется новый заряд из ничего|Тела теряют массу',
+'2|Стеклянную палочку потёрли о шёлк. Какой заряд она получила?|Положительный|Отрицательный|Никакой|Сначала отрицательный, потом положительный',
+'3|Почему после расчёсывания сухие волосы «встают дыбом»?|Волосы заряжаются одноимённо и отталкиваются|Расчёска тянет их вверх|Волосы становятся легче|Их поднимает влага',
+'3|Зачем у бензовоза сзади висит цепь, касающаяся земли?|Чтобы отводить накопившийся заряд и не допустить искры|Для торможения|Для красоты|Чтобы измерять скорость'],
+atom:[
+'1|Какая частица имеет отрицательный заряд?|Электрон|Протон|Нейтрон|Атом',
+'1|Что находится в центре атома?|Ядро|Электрон|Молекула|Пустота',
+'2|Из каких частиц состоит ядро атома?|Из протонов и нейтронов|Из электронов и протонов|Только из электронов|Из нейтронов и электронов',
+'2|Почему атом в целом не заряжен?|Число электронов равно числу протонов|В атоме нет заряженных частиц|Нейтроны гасят все заряды|Электроны не имеют заряда',
+'3|Что получится, если атом потеряет один электрон?|Положительный ион|Отрицательный ион|Атом другого элемента|Новое ядро',
+'3|В ядре атома кислорода 8 протонов. Сколько электронов в нейтральном атоме кислорода?|8|16|4|0'],
+current:[
+'1|Какова единица силы тока?|Ампер|Вольт|Ом|Ватт',
+'1|Как включают амперметр в цепь?|Последовательно|Параллельно|Отдельно от цепи|Как угодно',
+'1|Какое из веществ является проводником?|Медь|Резина|Стекло|Пластмасса',
+'2|Что такое электрический ток?|Упорядоченное движение заряженных частиц|Беспорядочное движение молекул|Движение нейтронов|Поток света',
+'2|Что принято за направление тока в цепи?|От «+» к «−» источника|Направление движения электронов|От «−» к «+»|Направление не определено',
+'3|Через проводник за 2 минуты прошёл заряд 240 Кл. Какова сила тока?|2 А|120 А|480 А|0,5 А',
+'3|Какой заряд пройдёт через лампу за 10 с при силе тока 0,5 А?|5 Кл|20 Кл|0,05 Кл|50 Кл'],
+volt:[
+'1|Каким прибором измеряют напряжение?|Вольтметром|Амперметром|Омметром|Термометром',
+'1|В каких единицах измеряют напряжение?|В вольтах|В амперах|В омах|В джоулях',
+'2|Как включают вольтметр в цепь?|Параллельно участку цепи|Последовательно|Отдельно от цепи|Вместо источника тока',
+'2|Какое напряжение в бытовой электросети в России?|220 В|12 В|1,5 В|1000 В',
+'3|Какую работу совершает ток, перемещая заряд 2 Кл при напряжении 6 В?|12 Дж|3 Дж|8 Дж|0,33 Дж',
+'3|Почему птицы спокойно сидят на проводах высокого напряжения?|Напряжение между их лапами почти равно нулю|Птицы не проводят ток|Провода всегда покрыты изоляцией|Ток идёт только ночью'],
+ohm:[
+'1|В каких единицах измеряют сопротивление?|В омах|В вольтах|В амперах|В ваттах',
+'1|Как называется прибор для плавного изменения сопротивления в цепи?|Реостат|Вольтметр|Амперметр|Электроскоп',
+'2|Как записывается закон Ома для участка цепи?|I = U / R|I = U · R|U = I / R|R = I · U',
+'2|Какой ток идёт через резистор 10 Ом при напряжении 5 В?|0,5 А|2 А|50 А|15 А',
+'2|Как сопротивление проводника зависит от его длины?|Чем длиннее, тем больше сопротивление|Чем длиннее, тем меньше сопротивление|Не зависит|Зависит только от цвета изоляции',
+'3|Удельное сопротивление меди 0,017 Ом·мм²/м. Каково сопротивление медного провода длиной 100 м и сечением 1,7 мм²?|1 Ом|10 Ом|0,1 Ом|17 Ом',
+'3|Каково сопротивление лампы, если при напряжении 220 В через неё идёт ток 0,5 А?|440 Ом|110 Ом|220 Ом|0,002 Ом'],
+circuit:[
+'1|Что одинаково для всех проводников при последовательном соединении?|Сила тока|Напряжение|Сопротивление|Мощность',
+'1|Как соединены электроприборы в квартире?|Параллельно|Последовательно|Через один провод по очереди|Никак не соединены',
+'2|Два резистора по 4 Ом соединены последовательно. Каково общее сопротивление?|8 Ом|2 Ом|4 Ом|16 Ом',
+'2|Что одинаково для всех проводников при параллельном соединении?|Напряжение|Сила тока|Сопротивление|Заряд',
+'3|Два резистора по 6 Ом соединены параллельно. Каково общее сопротивление?|3 Ом|12 Ом|6 Ом|36 Ом',
+'3|Резисторы 2 Ом и 3 Ом соединены последовательно и подключены к 10 В. Какова сила тока?|2 А|5 А|0,5 А|20 А'],
+power:[
+'1|В каких единицах измеряют мощность?|В ваттах|В джоулях|В вольтах|В омах',
+'1|Каким прибором учитывают расход электроэнергии в квартире?|Электросчётчиком|Амперметром|Термометром|Психрометром',
+'2|По какой формуле вычисляют мощность электрического тока?|P = UI|P = U / I|P = I / R|P = U + I',
+'2|Какова мощность чайника, если при напряжении 220 В через него идёт ток 10 А?|2200 Вт|22 Вт|230 Вт|2,2 Вт',
+'3|Лампа мощностью 60 Вт горит 5 часов. Сколько энергии она израсходует?|0,3 кВт·ч|300 кВт·ч|12 кВт·ч|3 кВт·ч',
+'3|Утюг мощностью 2 кВт работал 3 часа. Сколько стоит электроэнергия при тарифе 5 руб. за кВт·ч?|30 руб.|10 руб.|15 руб.|6 руб.'],
+joule:[
+'1|Какое действие тока используют в электрочайнике?|Тепловое|Магнитное|Химическое|Световое',
+'1|Для чего в цепи нужен предохранитель?|Чтобы разомкнуть цепь при слишком большом токе|Чтобы увеличить напряжение|Чтобы измерять ток|Чтобы накапливать энергию',
+'2|По какой формуле вычисляют теплоту по закону Джоуля–Ленца?|Q = I²Rt|Q = UIR|Q = IR / t|Q = U / R',
+'2|Что такое короткое замыкание?|Соединение проводов в обход нагрузки, при котором ток резко растёт|Слишком короткий провод|Выключение света|Обрыв провода',
+'3|Сколько теплоты выделит проводник сопротивлением 20 Ом за 10 с при токе 2 А?|800 Дж|400 Дж|80 Дж|200 Дж',
+'3|Как изменится количество теплоты в проводнике, если силу тока увеличить в 2 раза?|Увеличится в 4 раза|Увеличится в 2 раза|Не изменится|Уменьшится в 2 раза'],
+magfield:[
+'1|Кто первым обнаружил действие тока на магнитную стрелку?|Эрстед|Ньютон|Архимед|Галилей',
+'1|Как называют линии, вдоль которых в магнитном поле располагаются магнитные стрелки?|Магнитными линиями|Силовыми проводами|Световыми лучами|Изотермами',
+'2|Вокруг чего существует магнитное поле?|Вокруг движущихся зарядов (тока)|Вокруг неподвижных зарядов|Только вокруг Земли|Вокруг любого тела',
+'2|Что происходит с магнитной стрелкой рядом с проводом, по которому пошёл ток?|Она поворачивается|Она нагревается|Она размагничивается навсегда|Ничего',
+'2|Какое правило определяет направление магнитных линий вокруг прямого тока?|Правило буравчика (правой руки)|Правило левой руки|Закон Ома|Правило рычага',
+'3|Какую форму имеют магнитные линии вокруг прямого провода с током?|Окружности вокруг провода|Прямые вдоль провода|Лучи, расходящиеся от провода|Спирали вдоль провода',
+'3|Как ведут себя два параллельных провода, если по ним идут токи в одном направлении?|Притягиваются|Отталкиваются|Не взаимодействуют|Скручиваются'],
+emag:[
+'1|Как называют катушку с железным сердечником, по которой идёт ток?|Электромагнит|Резистор|Предохранитель|Термопара',
+'1|Как быстро «выключить» электромагнит?|Разомкнуть цепь|Нагреть его|Перевернуть его|Покрасить его',
+'2|Как усилить магнитное действие катушки с током?|Увеличить силу тока|Уменьшить число витков|Убрать сердечник|Уменьшить напряжение',
+'2|Где применяют электромагниты?|В подъёмных кранах, звонках, реле|В термометрах|В очковых линзах|В барометрах',
+'3|Почему сердечник электромагнита делают из мягкого железа?|Оно легко намагничивается и размагничивается|Оно лучше проводит ток|Оно лёгкое|Оно не нагревается',
+'3|Для чего используют электромагнитное реле?|Чтобы слабым током управлять мощной цепью|Чтобы измерять напряжение|Чтобы нагревать воду|Чтобы хранить заряд'],
+magnets:[
+'1|Сколько полюсов у постоянного магнита?|Два|Один|Три|Четыре',
+'1|Как взаимодействуют разноимённые полюса магнитов?|Притягиваются|Отталкиваются|Не взаимодействуют|Меняются местами',
+'1|Какой металл сильнее всего притягивается магнитом?|Железо|Медь|Алюминий|Золото',
+'1|Какой прибор помогает ориентироваться по магнитному полю Земли?|Компас|Барометр|Гигрометр|Спидометр',
+'2|Где находится южный магнитный полюс Земли?|Около северного географического полюса|Около южного географического полюса|На экваторе|В центре Земли',
+'3|Что получится, если разрезать полосовой магнит пополам?|Два магнита, у каждого два полюса|Отдельные северный и южный полюса|Два ненамагниченных куска|Один кусок с четырьмя полюсами',
+'3|Что такое магнитные бури?|Возмущения магнитного поля Земли из-за солнечной активности|Грозы с молниями|Сильный ветер у полюсов|Землетрясения'],
+motor:[
+'1|Какую энергию электродвигатель превращает в механическую?|Электрическую|Тепловую|Световую|Химическую',
+'1|Где используют электродвигатели?|В пылесосах, трамваях, вентиляторах|В термометрах|В очковых линзах|В спичках',
+'2|На каком явлении основан электродвигатель?|Вращение рамки с током в магнитном поле|Нагревание проводника током|Электризация трением|Испарение жидкости',
+'2|Какое правило определяет направление силы, действующей на проводник с током в магнитном поле?|Правило левой руки|Правило буравчика|Закон Ома|Правило моментов',
+'3|Как изменить направление вращения электродвигателя постоянного тока?|Изменить направление тока|Увеличить напряжение|Уменьшить нагрузку|Заменить провода на медные',
+'3|Чем электродвигатели выгоднее тепловых для городов?|Они не выбрасывают выхлопных газов|Они не потребляют энергию|Им не нужен ток|Они всегда дешевле'],
+lightsrc:[
+'1|Как распространяется свет в однородной среде?|Прямолинейно|По кругу|Зигзагом|По спирали',
+'1|Чему примерно равна скорость света в вакууме?|300 000 км/с|340 м/с|300 км/ч|Она бесконечна',
+'1|Что из перечисленного — естественный источник света?|Солнце|Лампа накаливания|Луна|Зеркало',
+'1|Почему образуется тень?|Свет распространяется прямолинейно|Свет отражается|Свет преломляется|Свет поглощается воздухом',
+'2|Чем полутень отличается от тени?|В полутень попадает свет от части источника|В полутени совсем нет света|Полутень всегда цветная|Полутень бывает только ночью',
+'3|Почему бывает солнечное затмение?|Луна закрывает Солнце, а свет идёт прямолинейно|Земля закрывает Луну|Солнце на время гаснет|Облака закрывают Солнце',
+'3|Сколько примерно идёт свет от Солнца до Земли (150 млн км)?|Около 8 минут|Около 1 секунды|Около суток|Около года'],
+reflect:[
+'1|Какое изображение даёт плоское зеркало?|Мнимое, равное предмету|Действительное, увеличенное|Действительное, уменьшенное|Мнимое, уменьшенное',
+'1|Почему мы видим предметы, которые сами не светятся?|Они отражают свет|Они поглощают свет|Они излучают тепло|Глаз излучает свет',
+'2|Как связаны угол отражения и угол падения?|Они равны|Угол отражения больше|Угол отражения меньше|Угол отражения всегда 90°',
+'2|Луч падает на зеркало под углом 30° к его поверхности. Чему равен угол отражения?|60°|30°|90°|120°',
+'3|Угол между падающим и отражённым лучами 80°. Чему равен угол падения?|40°|80°|160°|10°',
+'3|Человек подошёл к плоскому зеркалу на 1 м ближе. Как изменилось расстояние между ним и его изображением?|Уменьшилось на 2 м|Уменьшилось на 1 м|Не изменилось|Уменьшилось на 0,5 м'],
+refract:[
+'1|Почему водоём кажется мельче, чем на самом деле?|Из-за преломления света|Из-за отражения от дна|Вода приподнимает дно|Из-за тени',
+'1|Меняет ли направление луч, падающий на границу двух сред перпендикулярно?|Нет|Да, всегда отклоняется вверх|Да, отражается назад|Да, рассеивается',
+'2|Как называется изменение направления луча на границе двух сред?|Преломление|Отражение|Поглощение|Дисперсия',
+'2|Почему ложка в стакане с водой кажется сломанной?|Из-за преломления света|Из-за отражения света|Вода изгибает ложку|Из-за тени от стакана',
+'3|Как соотносятся углы при переходе луча из воздуха в воду?|Угол преломления меньше угла падения|Угол преломления больше угла падения|Углы равны|Угол преломления всегда 90°',
+'3|Почему после дождя появляется радуга?|Свет преломляется в каплях и раскладывается на цвета|Капли отражают только зелёный свет|Облака окрашивают свет|Солнце меняет свой цвет'],
+lens:[
+'1|Как называется линза, которая в середине толще, чем по краям?|Собирающая|Рассеивающая|Плоская|Вогнутая',
+'1|Как называется точка, где после собирающей линзы сходятся лучи, параллельные главной оптической оси?|Главный фокус|Оптический центр|Центр кривизны|Точка росы',
+'2|В каких единицах измеряют оптическую силу линзы?|Диоптриях|Метрах|Люксах|Ваттах',
+'2|Что такое фокусное расстояние линзы?|Расстояние от оптического центра до фокуса|Толщина линзы|Диаметр линзы|Расстояние от предмета до линзы',
+'3|Фокусное расстояние линзы 0,5 м. Чему равна её оптическая сила?|2 дптр|0,5 дптр|5 дптр|20 дптр',
+'3|Оптическая сила линзы −4 дптр. Какая это линза и каково её фокусное расстояние?|Рассеивающая, 25 см|Собирающая, 25 см|Рассеивающая, 4 м|Собирающая, 4 см'],
+image:[
+'1|Какое изображение всегда даёт рассеивающая линза?|Мнимое, прямое, уменьшенное|Действительное, перевёрнутое|Мнимое, увеличенное|Действительное, увеличенное',
+'1|Как расположено действительное изображение, полученное собирающей линзой?|Перевёрнуто|Прямо|Всегда сбоку|Его нельзя получить',
+'2|Какую линзу используют как лупу?|Собирающую|Рассеивающую|Плоскую|Любую',
+'2|Где должен быть предмет, чтобы лупа дала прямое увеличенное изображение?|Между линзой и её фокусом|За двойным фокусом|В двойном фокусе|Очень далеко от линзы',
+'3|Предмет стоит на двойном фокусном расстоянии от собирающей линзы. Какое получится изображение?|Действительное, перевёрнутое, равное предмету|Мнимое, прямое, увеличенное|Действительное, прямое, увеличенное|Изображения не будет',
+'3|Предмет находится в фокусе собирающей линзы. Где будет изображение?|Изображения нет: лучи идут параллельно|В двойном фокусе|В фокусе с другой стороны|Совпадёт с предметом'],
+eye:[
+'1|Какая часть глаза работает как собирающая линза?|Хрусталик|Сетчатка|Зрачок|Радужка',
+'1|Какой прибор помогает рассматривать очень мелкие объекты, например клетки?|Микроскоп|Телескоп|Перископ|Барометр',
+'2|Где получается изображение в нормальном глазу?|На сетчатке|На хрусталике|На зрачке|За глазом',
+'2|Какой дефект зрения исправляют рассеивающими линзами?|Близорукость|Дальнозоркость|Дальтонизм|Косоглазие',
+'3|Какими линзами исправляют дальнозоркость?|Собирающими|Рассеивающими|Плоскими|Цветными',
+'3|Что такое аккомодация глаза?|Способность хрусталика менять кривизну, чтобы видеть близкое и далёкое|Сужение зрачка на свету|Моргание|Движение глаз в стороны']};
+const builtIn=()=>{const b=[];for(const t in RAW)RAW[t].forEach((s,i)=>{const p=s.split('|');b.push({id:`b2-${t}-${i}`,t,d:+p[0],q:p[1],o:p.slice(2),c:0})});return b};
+
+const defTopics=()=>topics.filter(t=>t.g===G1).map(t=>t.id);
+const defCfg=()=>({topics:[],diff:1,mode:'jeo',rounds:5,cols:5,timer:30,wrong:'half',pens:[{n:'Подсказка из зала',p:50},{n:'Шум, нарушение порядка',p:100},{n:'Неспортивное поведение',p:200}]});
+const defTeams=()=>[{name:'Атомы',color:COLORS[0]},{name:'Электроны',color:COLORS[1]},{name:'Фотоны',color:COLORS[2]}];
+const fresh=()=>({screen:'setup',cfg:{...defCfg(),topics:defTopics()},teams:defTeams(),g:null,ed:{tab:'q',t:'all',d:'all',s:''},open:{g:[G1],more:false},modal:null});
+
+let S,bank,topics,tmr=null,lastScreen='';
+const qById=id=>bank.find(q=>q.id===id);
+const top_=id=>topics.find(t=>t.id===id)||{id,n:'Тема удалена',g:''};
+const groups=()=>[...new Set(topics.map(t=>t.g))];
+const ini=n=>(String(n).trim()[0]||'?').toUpperCase();
+const av=T=>`<span class="av" style="background:${T.color}">${esc(ini(T.name))}</span>`;
+const sgn=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+const saveBank=()=>ls.set('fq9.bank',bank);
+const saveTopics=()=>ls.set('fq9.topics',topics);
+const save=()=>ls.set('fq9.state',{...S,modal:null});
+const topicOpts=(sel,all)=>(all?'<option value="all">Все темы</option>':'')+groups().map(g=>`<optgroup label="${esc(g)}">${topics.filter(t=>t.g===g).map(t=>`<option value="${esc(t.id)}" ${sel===t.id?'selected':''}>${esc(t.n)}</option>`).join('')}</optgroup>`).join('');
+
+/* ---------- Иллюстрация ---------- */
+const HERO=`<svg class="art" viewBox="0 0 560 380" role="img" aria-label="Линза собирает лучи света в фокусе; рядом магнит, лампа, термометр и атом">
+<circle cx="320" cy="180" r="172" fill="#3757f5"/><circle cx="320" cy="180" r="118" fill="#4766ff"/>
+<g fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"><ellipse cx="96" cy="60" rx="44" ry="14"/><ellipse cx="96" cy="60" rx="44" ry="14" transform="rotate(60 96 60)"/><ellipse cx="96" cy="60" rx="44" ry="14" transform="rotate(120 96 60)"/></g>
+<circle cx="96" cy="60" r="8" fill="#ff5a36"/><circle cx="140" cy="60" r="4.5" fill="#ffd23f"/><circle cx="74" cy="22" r="4.5" fill="#ffd23f"/><circle cx="74" cy="98" r="4.5" fill="#ffd23f"/>
+<g stroke="#ffd23f" stroke-width="5" stroke-linecap="round" fill="none"><path d="M24 115H262L530 197.8"/><path d="M24 170H530"/><path d="M24 225H262L530 142.2"/></g>
+<g fill="#ffd23f"><path d="M142 107l16 8-16 8z"/><path d="M142 162l16 8-16 8z"/><path d="M142 217l16 8-16 8z"/></g>
+<ellipse cx="262" cy="352" rx="58" ry="7" fill="#0c1d86" opacity=".5"/>
+<rect x="255" y="280" width="14" height="58" fill="#c9d4ff"/><rect x="262" y="280" width="7" height="58" fill="#e7ecff"/>
+<rect x="224" y="334" width="76" height="14" rx="7" fill="#fff"/>
+<ellipse cx="262" cy="170" rx="22" ry="112" fill="#cfe6ff" fill-opacity=".85" stroke="#fff" stroke-width="3"/>
+<ellipse cx="255" cy="132" rx="5" ry="52" fill="#fff" opacity=".8"/>
+<circle cx="440" cy="170" r="9" fill="#ff5a36" stroke="#fff" stroke-width="3"/>
+<circle cx="478" cy="64" r="48" fill="#ffd23f" opacity=".22"/><circle cx="478" cy="62" r="26" fill="#ffd23f"/>
+<path d="M470 68l4-9 4 9 4-9 4 9" stroke="#ff5a36" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M462 50a18 18 0 0 1 12-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<rect x="467" y="85" width="22" height="20" rx="4" fill="#e7ecff"/><path d="M467 92h22M467 98h22" stroke="#9fb0ff" stroke-width="2"/>
+<rect x="480" y="226" width="24" height="104" rx="12" fill="#fff"/><circle cx="492" cy="338" r="18" fill="#fff"/>
+<rect x="487" y="256" width="10" height="84" rx="5" fill="#ff5a36"/><circle cx="492" cy="338" r="12" fill="#ff5a36"/>
+<path d="M508 242h9M508 258h9M508 274h9M508 290h9M508 306h9" stroke="#fff" stroke-width="2"/>
+<ellipse cx="100" cy="374" rx="46" ry="5" fill="#0c1d86" opacity=".5"/>
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 6" opacity=".75"><path d="M73 286C73 252 127 252 127 286"/><path d="M66 286C58 230 142 230 134 286"/></g>
+<path d="M60 290h26v40a14 14 0 0 0 28 0v-40h26v40a40 40 0 0 1-80 0z" fill="#ff5a36"/>
+<rect x="114" y="290" width="26" height="40" fill="#e04424"/>
+<rect x="60" y="290" width="26" height="18" fill="#e7ecff"/><rect x="114" y="290" width="26" height="18" fill="#e7ecff"/>
+<g font-family="Unbounded,sans-serif" font-weight="800" font-size="12" fill="#1630b0" text-anchor="middle"><text x="73" y="304">N</text><text x="127" y="304">S</text></g>
+<g font-family="Golos Text,sans-serif" font-size="15" fill="#fff" text-anchor="middle"><text x="262" y="48">линза</text><text x="440" y="150" font-weight="700" font-size="18">F</text><text x="440" y="208">фокус</text><text x="182" y="350">магнит</text></g>
+</svg>`;
+
+const wheelSVG=()=>{const c=160,r=156,n=SECT.length,st=360/n;let p='',k=0;
+ SECT.forEach((s,i)=>{const a0=i*st*Math.PI/180,a1=(i+1)*st*Math.PI/180;
+  const bg=s.k==='pen'?'#0e1330':s.k==='skip'?'#e7ecff':SCOL[k++%SCOL.length];
+  const fg=s.k==='pen'?'#ff8f75':s.k==='skip'?'#1630b0':'#0e1330';
+  p+=`<path d="M${c} ${c}L${(c+r*Math.sin(a0)).toFixed(1)} ${(c-r*Math.cos(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(c+r*Math.sin(a1)).toFixed(1)} ${(c-r*Math.cos(a1)).toFixed(1)}Z" fill="${bg}" stroke="#fff" stroke-width="3"/>`;
+  const lab=s.k==='pen'?'−100':s.k==='skip'?'Пропуск':s.v;
+  p+=`<text transform="rotate(${(i+.5)*st} ${c} ${c})" x="${c}" y="${c-r+36}" text-anchor="middle" fill="${fg}" font-family="Unbounded,sans-serif" font-weight="800" font-size="${s.k==='skip'?12:s.v>=1000?17:20}">${lab}</text>`;
+  if(s.k==='pen')p+=`<text transform="rotate(${(i+.5)*st} ${c} ${c})" x="${c}" y="${c-r+54}" text-anchor="middle" fill="#fff" font-family="Golos Text,sans-serif" font-size="11">штраф</text>`;
+ });
+ return `<svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="160" fill="#0f22a0"/>${p}<circle cx="160" cy="160" r="44" fill="#0f22a0"/></svg>`};
+
+
+/* ---------- Экраны ---------- */
+function vSetup(){const c=S.cfg,sel=new Set(c.topics),op=S.open;
+ const cnt=t=>bank.filter(q=>q.t===t).length;
+ const CK='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>';
+ const grp=groups().map(g=>{const ts=topics.filter(t=>t.g===g),n=ts.filter(t=>sel.has(t.id)).length,st=n===0?'':n===ts.length?'on':'part';
+  return `<details class="grp" data-open="${esc(g)}" ${op.g.includes(g)?'open':''}><summary>
+   <button class="ckb" data-a="grpTog" data-v="${esc(g)}" aria-label="${st==='on'?'Снять':'Выбрать'} весь раздел «${esc(g)}»"><span class="ck ${st}">${st==='on'?CK:st==='part'?'–':''}</span></button>
+   <span class="gn">${ic(gIcon(g))}<b>${esc(g)}</b></span><span class="cnt">${n} из ${ts.length}</span><span class="chev" aria-hidden="true">▾</span></summary>
+   <div class="chips">${ts.map(t=>`<button class="chip" data-a="topic" data-v="${esc(t.id)}" aria-pressed="${sel.has(t.id)}">${esc(t.n)}<i>${cnt(t.id)}</i></button>`).join('')}<button class="chip add" data-a="topNew" data-v="${esc(g)}" data-from="setup">+ своя тема</button></div></details>`}).join('');
+ const DS={1:'определения',2:'формулы',3:'задачи'},MS={jeo:'табло тем и цен',wheel:'цену решает колесо',test:'вопросы по очереди'};
+ const avail=bank.filter(q=>sel.has(q.t)).length,nT=c.topics.length;
+ const names=nT===0?'Темы не выбраны':nT<=2?c.topics.map(t=>top_(t).n).join(', '):`${nT} тем`;
+ return `<section class="blue band top2"><div class="wrap tw2">
+  <div><h1>Новая игра</h1><p class="lead">Отметьте темы, выберите сложность, режим и команды — и нажмите «Начать игру».</p></div>${HERO}</div></section>
+ <section class="band"><div class="wrap setg">
+  <div>
+   <div class="rowh"><h2>Темы</h2><div class="tbar"><button class="link" data-a="alltopics" data-v="1">Все</button><button class="link" data-a="alltopics" data-v="0">Сбросить</button></div></div>
+   <p class="muted">Нажмите на квадрат, чтобы взять весь раздел, или раскройте раздел и выберите темы.</p>
+   ${grp||'<p class="muted">Тем пока нет.</p>'}
+   <button class="btn ghost sm" data-a="topNew" data-from="setup" style="margin-top:8px">+ Создать свою тему</button>
+  </div>
+  <div>
+   <h2>Сложность</h2>
+   <div class="seg">${[1,2,3].map(d=>`<button data-a="diff" data-v="${d}" aria-pressed="${c.diff===d}">${DIFF[d].n}<small>${DS[d]}</small></button>`).join('')}</div>
+   <h2>Режим</h2>
+   <div class="seg">${Object.entries(MODES).map(([k,m])=>`<button data-a="mode" data-v="${k}" aria-pressed="${c.mode===k}">${ic(m.ic)}${m.n}<small>${MS[k]}</small></button>`).join('')}</div>
+   ${c.mode==='jeo'?`<label class="fld inl">Тем на табло<select id="cols" data-in="cfg" data-k="cols">${[3,4,5,6,8].map(n=>`<option value="${n}" ${c.cols===n?'selected':''}>${n}</option>`).join('')}</select></label>`
+    :`<label class="fld inl">Вопросов каждой команде<select id="rounds" data-in="cfg" data-k="rounds">${[3,4,5,6,7,8,10].map(n=>`<option value="${n}" ${c.rounds===n?'selected':''}>${n}</option>`).join('')}</select></label>`}
+   <h2>Команды</h2>
+   <div>${S.teams.map((t,i)=>`<div class="trow"><button class="sw" style="background:${t.color}" data-a="tcolor" data-v="${i}" aria-label="Сменить цвет команды"></button><input id="tn${i}" data-in="tname" data-i="${i}" value="${esc(t.name)}" maxlength="24" placeholder="Название команды" aria-label="Название команды ${i+1}"><button class="x" data-a="tdel" data-v="${i}" ${S.teams.length<=1?'disabled':''} aria-label="Удалить команду">×</button></div>`).join('')}</div>
+   <button class="btn ghost sm" data-a="tadd" ${S.teams.length>=8?'disabled':''}>+ Команда</button>
+   <details class="more" data-open="more" ${op.more?'open':''}><summary>Таймер и штрафы <span class="muted">· ${c.timer?c.timer+' с':'без таймера'}, ошибка: ${{none:'без штрафа',half:'−½ цены',full:'−цена'}[c.wrong]}</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <label class="fld">Время на ответ<select id="timer" data-in="cfg" data-k="timer">${[[0,'Без таймера'],[15,'15 секунд'],[30,'30 секунд'],[45,'45 секунд'],[60,'60 секунд']].map(([v,l])=>`<option value="${v}" ${c.timer===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="fld">Штраф за неверный ответ<select id="wrong" data-in="cfg" data-k="wrong">${[['none','Без штрафа'],['half','Половина цены вопроса'],['full','Полная цена вопроса']].map(([v,l])=>`<option value="${v}" ${c.wrong===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <p class="fld" style="margin-bottom:6px">Штрафы ведущего <span class="muted" style="font-weight:400">— кнопка «Штраф» у команды во время игры</span></p>
+    <div>${c.pens.map((p,i)=>`<div class="prow"><input id="pn${i}" data-in="pname" data-i="${i}" value="${esc(p.n)}" maxlength="40" aria-label="Причина штрафа"><input id="pv${i}" type="number" min="0" step="10" data-in="pval" data-i="${i}" value="${p.p}" aria-label="Баллы штрафа"><button class="x" data-a="pdel" data-v="${i}" aria-label="Удалить штраф">×</button></div>`).join('')}</div>
+    <button class="link" data-a="padd">+ Добавить штраф</button>
+   </details>
+  </div>
+ </div></section>
+ <div class="gobar"><div class="wrap"><div><b>${esc(names)}</b> · ${DIFF[c.diff].n} · ${MODES[c.mode].n} · команд: ${S.teams.length}<p class="err" id="serr">${nT&&!avail?'В выбранных темах нет вопросов':''}</p></div><button class="btn" data-a="start" ${nT?'':'disabled'}>Начать игру</button></div></div>`}
+
+function vGame(){const g=S.g,T=g.teams[g.turn],c=g.cfg;
+ const left=g.board?g.board.reduce((s,row)=>s+row.cells.filter(x=>x&&!x.done).length,0):0;
+ const prog=c.mode==='jeo'?`осталось клеток: ${left}`:`ход ${Math.min(g.qn+1,g.total)} из ${g.total}`;
+ const main=g.cur?vQ():c.mode==='jeo'?vBoard():c.mode==='wheel'?vWheel():vReady();
+ return `<section class="blue band"><div class="wrap">
+  <div class="gbar"><div class="turn">${av(T)}<span><small>Сейчас ходит</small><b>${esc(T.name)}</b></span></div>
+   <div class="ginfo">${MODES[c.mode].n} · ${DIFF[c.diff].n} · ${prog}</div>
+   <button class="btn ghost sm" data-a="askEnd">Завершить игру</button></div>
+  <div class="gg"><div>${main}</div>
+   <aside class="score" aria-label="Счёт команд">${g.teams.map((t,i)=>`<div class="tc ${i===g.turn?'cur':''}">${av(t)}<div class="tn"><b>${esc(t.name)}</b><small>${t.r} верно · ${t.w} ошибок</small></div><strong class="sc">${sgn(t.score).replace('+','')}</strong><button class="pb" data-a="penOpen" data-v="${i}" aria-label="Штраф или бонус для ${esc(t.name)}">Штраф</button></div>`).join('')}</aside></div>
+ </div></section>
+ <section class="band"><div class="wrap"><h2>Журнал игры</h2>${g.log.length?`<ul class="log">${g.log.slice(0,12).map(l=>{const t=g.teams[l.t]||{color:'#999',name:'?'};return `<li><span class="dot" style="background:${t.color}"></span><span><b>${esc(t.name)}</b> — ${esc(l.why)}</span><span class="dt ${l.d>0?'pos':l.d<0?'neg':''}">${sgn(l.d)}</span></li>`}).join('')}</ul>`:'<p class="muted">Пока пусто: здесь появятся начисленные баллы и штрафы.</p>'}</div></section>`}
+
+function vBoard(){const g=S.g;
+ return `<div class="board">${g.board.map((row,ri)=>{const t=top_(row.t);
+  return `<div class="brow"><div class="bh">${ic(gIcon(t.g))}<span>${esc(t.n)}</span></div>${row.cells.map((x,ci)=>{
+   if(!x)return '<div></div>';
+   if(x.done){const T=g.teams[x.by];return `<div class="cl done">${T?av(T):'—'}</div>`}
+   return `<button class="cl" data-a="cell" data-v="${ri},${ci}" aria-label="${esc(t.n)} за ${x.v}">${x.v}</button>`}).join('')}</div>`}).join('')}</div>`}
+
+function vWheel(){const g=S.g,T=g.teams[g.turn];
+ return `<div class="wheelbox"><div class="wheel"><div id="wrot" style="transform:rotate(${g.wheel.a}deg)">${wheelSVG()}</div><div class="ptr"></div><button class="hub" id="spin" data-a="spin">Крутить</button></div>
+ <p class="wmsg">${g.wheel.msg?esc(g.wheel.msg)+' ':''}Команда «${esc(T.name)}», крутите колесо!</p></div>`}
+
+function vReady(){const g=S.g,T=g.teams[g.turn];
+ return `<div class="ready"><p>Вопрос ${g.qn+1} из ${g.total}</p><h2>Команда «${esc(T.name)}», готовы?</h2><p>${DIFF[g.cfg.diff].p} баллов за верный ответ</p><button class="btn" data-a="draw">Показать вопрос</button></div>`}
+
+function vQ(){const g=S.g,cu=g.cur,q=qById(cu.id),T=g.teams[g.turn],done=cu.pick!=null;
+ if(!q)return `<div class="qcard"><p>Этот вопрос удалён из банка.</p><button class="btn" data-a="next">Следующий ход</button></div>`;
+ const tm=g.cfg.timer&&!done;
+ return `<div class="qcard">
+  <div class="qtop"><span><span class="tag">${esc(top_(q.t).n)}</span><span class="tag d${q.d}">${DIFF[q.d]?.n||''}</span></span><span>${tm?`<span class="tnum"><span id="tnum">${cu.left}</span> с</span> · `:''}<span class="val">${cu.val} баллов</span></span></div>
+  ${tm?`<div class="tm"><div id="tbar" style="width:${cu.left/g.cfg.timer*100}%"></div></div>`:''}
+  <p class="qtext">${esc(q.q)}</p>
+  <div class="opts">${cu.ord.filter(i=>i<q.o.length).map((oi,k)=>`<button class="ans ${done&&oi===q.c?'right':''} ${done&&oi===cu.pick&&!cu.ok?'wrong':''}" data-a="ans" data-v="${oi}" ${done?'disabled':''}><span class="L">${'АБВГ'[k]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
+  ${done?`<div class="res ${cu.ok?'good':'bad'}">${cu.ok?`Верно! ${sgn(cu.d)} команде «${esc(T.name)}»`:`${cu.pick<0?'Нет ответа':'Неверно'}${cu.d?` — ${sgn(cu.d)} баллов`:''}. Правильный ответ: ${esc(q.o[q.c])}`}</div>
+   <div class="actions"><button class="btn" data-a="next" id="nextb">Следующий ход</button></div>`
+  :`<div class="qact"><small>Выберите вариант, который назвала команда, или нажмите 1–${Math.min(q.o.length,4)}</small><button class="btn ghost sm" data-a="ans" data-v="-1">Нет ответа</button></div>`}
+ </div>`}
+
+function vEnd(){const g=S.g,s=[...g.teams].sort((a,b)=>b.score-a.score),w=s[0],tie=s[1]&&s[1].score===w.score;
+ const place=t=>s.findIndex(x=>x.score===t.score)+1;
+ const podO=s.length>=3?[s[1],s[0],s[2]]:s.length===2?[s[1],s[0]]:[s[0]];
+ const hgt=t=>({1:100,2:72,3:50}[place(t)]||40);
+ const cup='<svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#ffd23f"/><path d="M32 8h14v14a14 14 0 0 1-14 14z" fill="#f2b705"/><path d="M18 12H9v4a10 10 0 0 0 10 10M46 12h9v4a10 10 0 0 1-10 10" fill="none" stroke="#ffd23f" stroke-width="4"/><rect x="28" y="36" width="8" height="10" fill="#f2b705"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#fff"/><path d="M23 13v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+ return `<section class="blue band"><div class="wrap endg">
+  <div><p class="kick">Игра окончена</p><h1>${tie?'Ничья! Лидеры набрали поровну':`Победила команда «${esc(w.name)}»`}</h1>
+   <p class="lead">${sgn(w.score).replace('+','')} баллов · ${MODES[g.cfg.mode].n} · ${DIFF[g.cfg.diff].n} уровень</p>
+   <div class="actions" style="justify-content:flex-start"><button class="btn w" data-a="again">Сыграть ещё раз</button><button class="btn ghost" data-a="newgame">Новая игра</button></div></div>
+  <div class="pod" style="--n:${podO.length}">${podO.map(t=>`<div class="pc">${place(t)===1?cup:''}${av(t)}<b>${esc(t.name)}</b><div class="blk" style="height:${hgt(t)}%">${place(t)}<small>${t.score} б.</small></div></div>`).join('')}</div>
+ </div></section>
+ <section class="band"><div class="wrap"><h2>Итоги</h2><div class="tw"><table class="stack"><thead><tr><th>Место</th><th>Команда</th><th>Баллы</th><th>Верно</th><th>Ошибки</th><th>Штрафы</th></tr></thead><tbody>
+  ${s.map(t=>`<tr><td class="n">${place(t)}</td><td><b>${esc(t.name)}</b></td><td class="n">${t.score}</td><td>${t.r}</td><td>${t.w}</td><td>${t.pen?'−'+t.pen:'0'}</td></tr>`).join('')}
+ </tbody></table></div></div></section>`}
+
+function qlist(){const e=S.ed,s=e.s.trim().toLowerCase();
+ const L=bank.filter(q=>(e.t==='all'||q.t===e.t)&&(e.d==='all'||q.d===+e.d)&&(!s||(q.q+' '+q.o.join(' ')).toLowerCase().includes(s)));
+ if(!L.length)return `<p class="muted" style="padding:20px 0">Здесь пока нет вопросов. <button class="link" data-a="qadd">Написать первый</button></p>`;
+ return `<p class="muted">Показано: ${L.length}</p>`+L.map(q=>`<div class="qi"><div><span class="tag">${esc(top_(q.t).n)}</span><span class="tag d${q.d}">${DIFF[q.d]?.n||''}</span><p>${esc(q.q)}</p><small>Ответ: ${esc(q.o[q.c])}</small></div><div><button class="link" data-a="qedit" data-v="${esc(q.id)}">Изменить</button><button class="link red" data-a="qdel" data-v="${esc(q.id)}">Удалить</button></div></div>`).join('')}
+
+function vTTab(){const gs=groups();
+ if(!gs.length)return '<p class="muted">Тем пока нет. Нажмите «+ Новая тема».</p>';
+ return gs.map(g=>`<div class="tg"><div class="gh">${ic(gIcon(g))}<b>${esc(g)}</b><button class="tgl" data-a="topNew" data-v="${esc(g)}">+ тема в раздел</button></div>
+  ${topics.filter(t=>t.g===g).map(t=>{const n=[1,2,3].map(d=>bank.filter(q=>q.t===t.id&&q.d===d).length);
+   return `<div class="ti"><div><b>${esc(t.n)}</b><br><small class="muted">лёгких ${n[0]} · средних ${n[1]} · сложных ${n[2]}${n[0]+n[1]+n[2]<5?' · для табло нужно хотя бы 5':''}</small></div><div><button class="link" data-a="topAddQ" data-v="${esc(t.id)}">+ Вопрос</button><button class="link" data-a="topQs" data-v="${esc(t.id)}">Вопросы</button><button class="link" data-a="topEdit" data-v="${esc(t.id)}">Изменить</button><button class="link red" data-a="topDel" data-v="${esc(t.id)}">Удалить</button></div></div>`}).join('')}</div>`).join('')}
+
+function vEditor(){const e=S.ed,tab=e.tab==='t'?'t':'q';
+ return `<section class="blue band"><div class="wrap">
+  <div class="rowh"><h1>Мои темы и вопросы</h1><div class="tbar"><button class="btn" data-a="qadd">+ Вопрос</button><button class="btn w" data-a="topNew">+ Тема</button></div></div>
+  <div class="tabs"><button data-a="etab" data-v="q" aria-current="${tab==='q'}">Вопросы · ${bank.length}</button><button data-a="etab" data-v="t" aria-current="${tab==='t'}">Темы · ${topics.length}</button></div>
+ </div></section>
+ <section class="band"><div class="wrap">${tab==='q'?`
+  <div class="filters">
+   <select id="ft" data-in="ed" data-k="t" aria-label="Тема">${topicOpts(e.t,true)}</select>
+   <select id="fd" data-in="ed" data-k="d" aria-label="Сложность"><option value="all">Любая сложность</option>${[1,2,3].map(d=>`<option value="${d}" ${e.d==d?'selected':''}>${DIFF[d].n}</option>`).join('')}</select>
+   <input id="fs" data-in="ed" data-k="s" value="${esc(e.s)}" placeholder="Поиск по тексту" aria-label="Поиск">
+  </div>
+  <div id="qlist">${qlist()}</div>`:vTTab()}
+  <p class="muted small2">Всё хранится в этом браузере. Перенести на другой компьютер: <button class="link" data-a="exp">Экспорт</button> · <button class="link" data-a="imp">Импорт</button> · <button class="link red" data-a="reset">Вернуть стандартные</button></p>
+ </div></section>`}
+
+function vModal(){const m=S.modal,g=S.g;
+ if(m.k==='pen'){const T=g.teams[m.i];return `<h3 style="margin-top:0">Штраф или бонус: «${esc(T.name)}»</h3>
+  <p class="muted">Быстрые штрафы:</p>
+  <div class="presets">${g.cfg.pens.map((p,k)=>`<button class="opt" data-a="penPre" data-v="${k}"><b>−${p.p}</b><span>${esc(p.n)}</span></button>`).join('')||'<p class="muted">Список штрафов пуст.</p>'}</div>
+  <p class="muted">Или своё значение:</p>
+  <div class="f2"><input id="mAmt" type="number" min="0" step="10" value="50" aria-label="Баллы"><input id="mWhy" placeholder="Причина" maxlength="60" aria-label="Причина"></div>
+  <div class="actions"><button class="btn ghost sm" data-a="mclose">Отмена</button><button class="btn ok sm" data-a="penApply" data-v="1">Начислить бонус</button><button class="btn sm" data-a="penApply" data-v="-1">Оштрафовать</button></div>`}
+ if(m.k==='end')return `<h3 style="margin-top:0">Завершить игру сейчас?</h3><p>Победитель определится по текущему счёту.</p><div class="actions"><button class="btn ghost sm" data-a="mclose">Продолжить игру</button><button class="btn sm" data-a="doEnd">Завершить</button></div>`;
+ if(m.k==='q'){const d=m.d;return `<h3 style="margin-top:0">${d.id?'Изменить вопрос':'Новый вопрос'}</h3>
+  ${m.msg?`<p class="ok-msg">${esc(m.msg)}</p>`:''}
+  <label class="fld">Тема<select id="et" data-in="dr" data-k="t">${topicOpts(d.t,false)}</select></label>
+  <p style="margin:-8px 0 12px"><button class="link" data-a="topFromQ">+ Создать новую тему</button></p>
+  <label class="fld">Сложность<select id="edf" data-in="dr" data-k="d">${[1,2,3].map(x=>`<option value="${x}" ${d.d==x?'selected':''}>${DIFF[x].n}</option>`).join('')}</select></label>
+  <label class="fld">Вопрос<textarea id="eq" data-in="dr" data-k="q" rows="3" placeholder="Например: Чему равен КПД двигателя, если…">${esc(d.q)}</textarea></label>
+  <p class="fld" style="margin-bottom:8px">Варианты ответа <span class="muted" style="font-weight:400">— кружком отметьте верный</span></p>
+  ${[0,1,2,3].map(k=>`<div class="orow"><input type="radio" name="ec" id="ec${k}" data-in="drc" value="${k}" ${d.c===k?'checked':''} aria-label="Вариант ${k+1} верный"><input id="eo${k}" data-in="dro" data-i="${k}" value="${esc(d.o[k])}" placeholder="${k===0?'Вариант ответа (можно верный)':k<2?'Вариант ответа':'Вариант (необязательно)'}" aria-label="Вариант ${k+1}"></div>`).join('')}
+  <p class="err" id="eerr"></p>
+  <div class="actions"><button class="btn ghost sm" data-a="mclose">Закрыть</button>${d.id?'':'<button class="btn ghost sm" data-a="qsave" data-v="more">Сохранить и написать ещё</button>'}<button class="btn sm" data-a="qsave">Сохранить</button></div>`}
+ if(m.k==='topic'){const d=m.d,gs=groups(),isNew=d.g==='__new'||!gs.length;
+  return `<h3 style="margin-top:0">${d.id?'Изменить тему':'Новая тема'}</h3>
+  <label class="fld">Название темы<input id="tpn" data-in="td" data-k="n" value="${esc(d.n)}" maxlength="60" placeholder="Например: Паровая турбина"></label>
+  <label class="fld">Раздел<select id="tpg" data-in="td" data-k="g">${gs.map(x=>`<option value="${esc(x)}" ${d.g===x?'selected':''}>${esc(x)}</option>`).join('')}<option value="__new" ${isNew?'selected':''}>Новый раздел…</option></select></label>
+  ${isNew?`<label class="fld">Название нового раздела<input id="tpgn" data-in="td" data-k="gn" value="${esc(d.gn||'')}" maxlength="50" placeholder="Например: Повторение 7 класса"></label>`:''}
+  <p class="err" id="terr"></p>
+  <div class="actions"><button class="btn ghost sm" data-a="${m.ret?'topBack':'mclose'}">${m.ret?'Назад к вопросу':'Отмена'}</button><button class="btn sm" data-a="topSave">${d.id?'Сохранить':'Создать тему'}</button></div>`}
+ if(m.k==='topDel'){const t=top_(m.id),n=bank.filter(q=>q.t===m.id).length;return `<h3 style="margin-top:0">Удалить тему «${esc(t.n)}»?</h3><p>${n?`Вместе с ней удалятся ${n} вопрос(ов) этой темы.`:'В теме нет вопросов.'}</p><div class="actions"><button class="btn ghost sm" data-a="mclose">Отмена</button><button class="btn sm" data-a="topDelOk">Удалить</button></div>`}
+ if(m.k==='qdel'){const q=qById(m.id);return `<h3 style="margin-top:0">Удалить вопрос?</h3><p>${esc(q?q.q:'')}</p><div class="actions"><button class="btn ghost sm" data-a="mclose">Отмена</button><button class="btn sm" data-a="qdelOk">Удалить</button></div>`}
+ if(m.k==='exp')return `<h3 style="margin-top:0">Экспорт тем и вопросов</h3><p class="muted">Скопируйте текст и сохраните. На другом устройстве вставьте его в «Импорт».</p><textarea id="extx" rows="10" readonly>${esc(JSON.stringify({v:2,topics,questions:bank}))}</textarea><p class="muted" id="cpm"></p><div class="actions"><button class="btn ghost sm" data-a="mclose">Закрыть</button><button class="btn sm" data-a="copy">Копировать</button></div>`;
+ if(m.k==='imp')return `<h3 style="margin-top:0">Импорт тем и вопросов</h3><p class="muted">Вставьте текст из экспорта. Новые темы добавятся сами.</p><textarea id="imtx" rows="8"></textarea><p class="err" id="imerr"></p><div class="actions"><button class="btn ghost sm" data-a="mclose">Отмена</button><button class="btn ghost sm" data-a="doImp" data-v="replace">Заменить всё</button><button class="btn sm" data-a="doImp" data-v="add">Добавить к банку</button></div>`;
+ if(m.k==='reset')return `<h3 style="margin-top:0">Вернуть стандартные темы и вопросы?</h3><p>Ваши темы и вопросы пропадут, останутся ${BTOPICS.length} встроенных тем и ${builtIn().length} вопросов. Сначала можно сделать «Экспорт».</p><div class="actions"><button class="btn ghost sm" data-a="mclose">Отмена</button><button class="btn sm" data-a="resetOk">Вернуть</button></div>`;
+ if(m.k==='info')return `<h3 style="margin-top:0">${esc(m.m)}</h3><div class="actions"><button class="btn sm" data-a="mclose">Хорошо</button></div>`;
+ return ''}
+
+function render(){
+ if((S.screen==='game'||S.screen==='end')&&!S.g)S.screen='setup';
+ const V={setup:vSetup,teams:vSetup,game:vGame,end:vEnd,editor:vEditor}[S.screen]||vSetup;
+ $('app').innerHTML=V();
+ $('modal').innerHTML=S.modal?`<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">${vModal()}</div></div>`:'';
+ document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',String((b.dataset.v==='editor')===(S.screen==='editor'))));
+ if(S.screen!==lastScreen){window.scrollTo(0,0);lastScreen=S.screen}
+ if(S.modal){const f=document.querySelector('.md textarea:not([readonly]),.md input:not([type=radio]),.md button');f&&f.focus()}
+ runTimer();save()}
+
+/* ---------- Логика игры ---------- */
+function buildBoard(c){const ids=shuffle(c.topics.filter(t=>bank.some(q=>q.t===t))).slice(0,c.cols||5);
+ return topics.filter(t=>ids.includes(t.id)).map(t=>{
+  const pick=shuffle(bank.filter(q=>q.t===t.id)).sort((a,b)=>Math.abs(a.d-c.diff)-Math.abs(b.d-c.diff)).slice(0,5).sort((a,b)=>a.d-b.d);
+  return {t:t.id,cells:[0,1,2,3,4].map(r=>pick[r]?{id:pick[r].id,v:(r+1)*100*c.diff,done:0,by:-1}:null)}})}
+
+function startGame(){const cfg=JSON.parse(JSON.stringify(S.cfg));
+ const teams=S.teams.map((t,i)=>({name:t.name.trim()||`Команда ${i+1}`,color:t.color,score:0,r:0,w:0,pen:0}));
+ const g={cfg,teams,turn:0,qn:0,total:cfg.rounds*teams.length,used:[],board:null,cur:null,wheel:{a:0,busy:false,msg:''},log:[],over:false};
+ if(cfg.mode==='jeo'){g.board=buildBoard(cfg);g.total=g.board.reduce((s,c)=>s+c.cells.filter(Boolean).length,0)}
+ S.g=g;S.screen='game';S.modal=null;render()}
+
+function pickQ(){const g=S.g,c=g.cfg,inT=q=>c.topics.includes(q.t);
+ let p=bank.filter(q=>inT(q)&&q.d===c.diff&&!g.used.includes(q.id));
+ if(!p.length)p=bank.filter(q=>inT(q)&&!g.used.includes(q.id));
+ if(!p.length){g.used=[];p=bank.filter(q=>inT(q)&&q.d===c.diff);if(!p.length)p=bank.filter(inT)}
+ return p.length?p[Math.floor(Math.random()*p.length)]:null}
+
+function openQ(q,val,cell){const g=S.g;
+ if(!q){S.modal={k:'info',m:'В выбранных темах нет вопросов. Добавьте их на вкладке «Вопросы».'};render();return}
+ g.used.push(q.id);g.wheel.msg='';
+ g.cur={id:q.id,val,cell:cell||null,ord:shuffle(q.o.map((_,k)=>k)),pick:null,ok:null,d:0,left:g.cfg.timer};render()}
+
+function answer(oi){const g=S.g,cu=g&&g.cur;if(!cu||cu.pick!=null)return;clearInterval(tmr);
+ const q=qById(cu.id),T=g.teams[g.turn];cu.pick=oi;cu.ok=!!q&&oi===q.c;let d;
+ if(cu.ok){d=cu.val;T.r++}else{const m=g.cfg.wrong;d=m==='full'?-cu.val:m==='half'?-Math.round(cu.val/2):0;T.w++}
+ cu.d=d;T.score+=d;g.log.unshift({t:g.turn,d,why:cu.ok?`верный ответ (${cu.val})`:oi<0?'нет ответа':'неверный ответ'});
+ if(cu.cell){const x=g.board[cu.cell[0]].cells[cu.cell[1]];x.done=1;x.by=cu.ok?g.turn:-1}
+ render();const nb=$('nextb');nb&&nb.focus()}
+
+function advance(){const g=S.g;g.turn=(g.turn+1)%g.teams.length;g.qn++;
+ const over=g.cfg.mode==='jeo'?g.board.every(r=>r.cells.every(x=>!x||x.done)):g.qn>=g.total;
+ if(over)finish()}
+function finish(){clearInterval(tmr);S.g.over=true;S.g.cur=null;S.modal=null;S.screen='end'}
+
+function runTimer(){clearInterval(tmr);tmr=null;const g=S.g;
+ if(S.screen!=='game'||!g||!g.cur||g.cur.pick!=null||!g.cfg.timer)return;
+ tmr=setInterval(()=>{if(S.modal)return;g.cur.left=Math.max(0,g.cur.left-1);
+  const b=$('tbar'),n=$('tnum');if(b)b.style.width=g.cur.left/g.cfg.timer*100+'%';if(n)n.textContent=g.cur.left;
+  if(g.cur.left<=0){clearInterval(tmr);answer(-1)}},1000)}
+
+function spin(){const g=S.g;if(g.wheel.busy||g.cur)return;
+ const n=SECT.length,st=360/n,i=Math.floor(Math.random()*n);
+ const want=((360-(i*st+st/2)+(Math.random()-.5)*st*.6)%360+360)%360;
+ const cur=g.wheel.a,target=cur-(((cur%360)+360)%360)+360*6+want;
+ const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?300:4200;
+ g.wheel.busy=true;g.wheel.a=target;const el=$('wrot'),btn=$('spin');if(btn){btn.disabled=true;btn.textContent='…'}
+ if(el){el.style.transition=`transform ${dur}ms cubic-bezier(.12,.68,.18,1)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform=`rotate(${target}deg)`}))}
+ setTimeout(()=>land(i),dur+200)}
+
+function land(i){const g=S.g;if(!g||!g.wheel.busy)return;g.wheel.busy=false;g.wheel.a=((g.wheel.a%360)+360)%360;
+ const s=SECT[i],T=g.teams[g.turn];
+ if(s.k==='pen'){T.score-=s.v;g.log.unshift({t:g.turn,d:-s.v,why:'сектор «Штраф» на колесе'});advance();if(!g.over)g.wheel.msg=`Сектор «Штраф»: −${s.v} команде «${T.name}». Ход переходит дальше.`;render();return}
+ if(s.k==='skip'){g.log.unshift({t:g.turn,d:0,why:'сектор «Пропуск хода»'});advance();if(!g.over)g.wheel.msg=`«${T.name}» пропускает ход.`;render();return}
+ openQ(pickQ(),s.v)}
+
+function applyDelta(i,d,why){const g=S.g,T=g.teams[i];T.score+=d;if(d<0)T.pen+=-d;g.log.unshift({t:i,d,why});S.modal=null;render()}
+const syncSel=set=>{S.cfg.topics=topics.map(t=>t.id).filter(id=>set.has(id))};
+const newDraft=(t,d)=>({id:null,t,d,q:'',o:['','','',''],c:0});
+
+/* ---------- Действия ---------- */
+const A={
+ nav(v){S.modal=null;S.screen=v==='editor'?'editor':S.g?(S.g.over?'end':'game'):'setup';render()},
+ go(v){S.screen=v;render()},
+ topic(v){const s=new Set(S.cfg.topics);s.has(v)?s.delete(v):s.add(v);syncSel(s);render()},
+ grpTog(g){const s=new Set(S.cfg.topics),ts=topics.filter(t=>t.g===g).map(t=>t.id),all=ts.every(id=>s.has(id));ts.forEach(id=>all?s.delete(id):s.add(id));syncSel(s);render()},
+ alltopics(v){S.cfg.topics=v==='1'?topics.map(t=>t.id):[];render()},
+ diff(v){S.cfg.diff=+v;render()},
+ mode(v){S.cfg.mode=v;render()},
+ tcolor(v){const t=S.teams[+v],used=S.teams.map(x=>x.color),k=COLORS.indexOf(t.color);
+  for(let j=1;j<=COLORS.length;j++){const c=COLORS[(k+j)%COLORS.length];if(!used.includes(c)||j===COLORS.length){t.color=c;break}}render()},
+ tadd(){if(S.teams.length>=8)return;const used=S.teams.map(x=>x.color);S.teams.push({name:`Команда ${S.teams.length+1}`,color:COLORS.find(c=>!used.includes(c))||COLORS[0]});render();const l=$('tn'+(S.teams.length-1));l&&l.select()},
+ tdel(v){if(S.teams.length>1){S.teams.splice(+v,1);render()}},
+ padd(){S.cfg.pens.push({n:'Новый штраф',p:50});render();const l=$('pn'+(S.cfg.pens.length-1));l&&l.select()},
+ pdel(v){S.cfg.pens.splice(+v,1);render()},
+ start(){if(!S.cfg.topics.length){S.screen='setup';render();return}
+  if(!bank.some(q=>S.cfg.topics.includes(q.t))){$('serr').textContent='В выбранных темах нет ни одного вопроса. Напишите их в редакторе («Вопросы»).';return}
+  startGame()},
+ cell(v){const g=S.g;if(g.cur)return;const [ri,ci]=v.split(',').map(Number),x=g.board[ri].cells[ci];if(!x||x.done)return;
+  const q=qById(x.id);if(!q){x.done=1;render();return}openQ(q,x.v,[ri,ci])},
+ spin,
+ draw(){openQ(pickQ(),DIFF[S.g.cfg.diff].p)},
+ ans(v){answer(+v)},
+ next(){S.g.cur=null;advance();render()},
+ penOpen(v){S.modal={k:'pen',i:+v};render()},
+ penPre(v){const p=S.g.cfg.pens[+v];applyDelta(S.modal.i,-Math.abs(p.p),'штраф: '+p.n)},
+ penApply(v){const a=Math.abs(parseInt($('mAmt').value,10))||0;if(!a){$('mAmt').focus();return}
+  const why=$('mWhy').value.trim();applyDelta(S.modal.i,+v*a,(+v<0?'штраф':'бонус')+(why?': '+why:''))},
+ mclose(){S.modal=null;render()},
+ askEnd(){S.modal={k:'end'};render()},
+ doEnd(){finish();render()},
+ again(){const g=S.g;S.cfg=JSON.parse(JSON.stringify(g.cfg));S.teams=g.teams.map(t=>({name:t.name,color:t.color}));startGame()},
+ newgame(){S.g=null;S.screen='setup';render()},
+ etab(v){S.ed.tab=v;render()},
+ qadd(){if(!topics.length){A.topNew();return}const e=S.ed;S.modal={k:'q',d:newDraft(e.t!=='all'&&topics.some(t=>t.id===e.t)?e.t:topics[0].id,e.d!=='all'?+e.d:1)};render()},
+ qedit(id){const q=qById(id);if(!q)return;S.modal={k:'q',d:{id:q.id,t:q.t,d:q.d,q:q.q,o:[0,1,2,3].map(k=>q.o[k]||''),c:q.c}};render()},
+ qsave(v){const d=S.modal.d,err=m=>{$('eerr').textContent=m};
+  const opts=d.o.map(s=>String(s).trim()),filled=opts.map((s,k)=>({s,k})).filter(x=>x.s);
+  if(!topics.some(t=>t.id===d.t))return err('Выберите тему');
+  if(!d.q.trim())return err('Введите текст вопроса');
+  if(filled.length<2)return err('Нужно минимум два варианта ответа');
+  if(!opts[d.c])return err('Отмеченный верный вариант пустой');
+  const rec={id:d.id||'c'+uid(),t:d.t,d:+d.d,q:d.q.trim(),o:filled.map(x=>x.s),c:filled.findIndex(x=>x.k===d.c)};
+  const i=bank.findIndex(q=>q.id===rec.id);if(i>=0)bank[i]=rec;else bank.unshift(rec);saveBank();
+  S.modal=v==='more'?{k:'q',d:newDraft(rec.t,rec.d),msg:`Вопрос сохранён в теме «${top_(rec.t).n}». Пишите следующий.`}:null;render()},
+ qdel(id){S.modal={k:'qdel',id};render()},
+ qdelOk(){bank=bank.filter(q=>q.id!==S.modal.id);saveBank();S.modal=null;render()},
+ topNew(v){S.modal={k:'topic',d:{id:null,n:'',g:v||groups()[0]||'__new',gn:''}};render()},
+ topEdit(id){const t=top_(id);S.modal={k:'topic',d:{id,n:t.n,g:t.g,gn:''}};render()},
+ topFromQ(){const r=S.modal.d;S.modal={k:'topic',d:{id:null,n:'',g:top_(r.t).g||groups()[0]||'__new',gn:''},ret:r};render()},
+ topBack(){S.modal={k:'q',d:S.modal.ret};render()},
+ topSave(){const m=S.modal,d=m.d,err=x=>{$('terr').textContent=x};const n=d.n.trim();
+  if(!n)return err('Введите название темы');
+  const g=(d.g==='__new'||!groups().length)?String(d.gn||'').trim():d.g;if(!g)return err('Введите название раздела');
+  if(topics.some(t=>t.id!==d.id&&t.g===g&&t.n.toLowerCase()===n.toLowerCase()))return err('Такая тема уже есть в этом разделе');
+  let id=d.id;
+  if(id){const i=topics.findIndex(t=>t.id===id),t={...topics[i],n,g};topics.splice(i,1);const last=topics.map(x=>x.g).lastIndexOf(g);topics.splice(last<0?topics.length:last+1,0,t)}
+  else{id='u'+uid();const last=topics.map(x=>x.g).lastIndexOf(g);topics.splice(last<0?topics.length:last+1,0,{id,n,g});syncSel(new Set([...S.cfg.topics,id]))}
+  saveTopics();
+  if(m.ret){m.ret.t=id;S.modal={k:'q',d:m.ret}}else S.modal=d.id?null:{k:'q',d:newDraft(id,1),msg:`Тема «${n}» создана и выбрана для игры. Напишите первый вопрос.`};
+  render()},
+ topDel(id){S.modal={k:'topDel',id};render()},
+ topDelOk(){const id=S.modal.id;topics=topics.filter(t=>t.id!==id);bank=bank.filter(q=>q.t!==id);S.cfg.topics=S.cfg.topics.filter(x=>x!==id);if(S.ed.t===id)S.ed.t='all';saveTopics();saveBank();S.modal=null;render()},
+ topQs(id){Object.assign(S.ed,{tab:'q',t:id,d:'all',s:''});render()},
+ topAddQ(id){S.modal={k:'q',d:newDraft(id,1)};render()},
+ exp(){S.modal={k:'exp'};render()},
+ copy(){const t=$('extx'),m=$('cpm'),fb=()=>{t.focus();t.select();m.textContent='Текст выделен — нажмите Ctrl+C'};
+  try{navigator.clipboard.writeText(t.value).then(()=>{m.textContent='Скопировано в буфер обмена'},fb)}catch(e){fb()}},
+ imp(){S.modal={k:'imp'};render()},
+ doImp(v){const E=x=>{$('imerr').textContent=x};let data;
+  try{data=JSON.parse($('imtx').value)}catch(e){return E('Не получилось прочитать текст. Проверьте, что он скопирован полностью.')}
+  const qs=Array.isArray(data)?data:data&&Array.isArray(data.questions)?data.questions:null;if(!qs)return E('В тексте не найден список вопросов.');
+  const inT=data&&Array.isArray(data.topics)?data.topics.filter(t=>t&&typeof t.id==='string'&&typeof t.n==='string'&&t.n.trim()).map(t=>({id:t.id,n:t.n.trim().slice(0,60),g:String(t.g||'Импорт').trim().slice(0,50)||'Импорт'})):[];
+  const nt=v==='replace'&&inT.length?[]:topics.map(t=>({...t})),map={};
+  inT.forEach(t=>{const same=nt.find(x=>x.g===t.g&&x.n.toLowerCase()===t.n.toLowerCase());if(same)map[t.id]=same.id;else{const id=nt.some(x=>x.id===t.id)?'u'+uid():t.id;nt.push({id,n:t.n,g:t.g});map[t.id]=id}});
+  const ok=[];qs.forEach(x=>{const q=norm(x);if(!q)return;const raw=String(x.t??'');
+   let t=map[raw]||(nt.some(z=>z.id===raw)?raw:null)||(OLDMAP[raw]&&nt.some(z=>z.id===OLDMAP[raw])?OLDMAP[raw]:null);
+   if(!t){const name=(raw||'Без темы').slice(0,60);let ex=nt.find(z=>z.g==='Импорт'&&z.n===name);if(!ex){ex={id:'u'+uid(),n:name,g:'Импорт'};nt.push(ex)}t=ex.id}
+   q.t=t;ok.push(q)});
+  if(!ok.length)return E('Не найдено ни одного корректного вопроса.');
+  topics=nt;if(v==='replace')bank=ok;else{const ids=new Set(bank.map(q=>q.id));ok.forEach(q=>{if(ids.has(q.id))q.id='c'+uid();ids.add(q.id);bank.push(q)})}
+  S.cfg.topics=S.cfg.topics.filter(id=>topics.some(t=>t.id===id));saveTopics();saveBank();
+  S.modal={k:'info',m:`Загружено вопросов: ${ok.length}`};render()},
+ reset(){S.modal={k:'reset'};render()},
+ resetOk(){topics=builtTopics();bank=builtIn();S.cfg.topics=defTopics();S.ed.t='all';saveTopics();saveBank();S.modal=null;render()}};
+
+function norm(x){if(!x||typeof x.q!=='string'||!x.q.trim()||!Array.isArray(x.o))return null;
+ const o=x.o.slice(0,4).map(s=>String(s??'').trim());if(o.length<2||o.some(s=>!s))return null;
+ const c=Number.isInteger(x.c)&&x.c>=0&&x.c<o.length?x.c:0,d=[1,2,3].includes(+x.d)?+x.d:1;
+ return {id:typeof x.id==='string'&&x.id?x.id:'c'+uid(),t:null,d,q:x.q.trim(),o,c}}
+
+document.addEventListener('click',e=>{
+ if(e.target.id==='ov'){S.modal=null;render();return}
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.closest('summary'))e.preventDefault();const f=A[b.dataset.a];f&&f(b.dataset.v,b)});
+document.addEventListener('input',e=>{const el=e.target,k=el.dataset.in;if(!k)return;const i=+el.dataset.i;
+ if(k==='tname')S.teams[i].name=el.value;
+ else if(k==='pname')S.cfg.pens[i].n=el.value;
+ else if(k==='pval')S.cfg.pens[i].p=Math.max(0,parseInt(el.value,10)||0);
+ else if(k==='cfg'){const key=el.dataset.k;S.cfg[key]=key==='wrong'?el.value:+el.value;if(key==='rounds'||key==='cols'){render();return}}
+ else if(k==='dr'){const key=el.dataset.k;S.modal.d[key]=key==='d'?+el.value:el.value}
+ else if(k==='dro')S.modal.d.o[i]=el.value;
+ else if(k==='drc')S.modal.d.c=+el.value;
+ else if(k==='td'){const key=el.dataset.k;S.modal.d[key]=el.value;if(key==='g'){render();const f=$('tpgn');f&&f.focus();return}}
+ else if(k==='ed'){S.ed[el.dataset.k]=el.value;$('qlist').innerHTML=qlist()}
+ save()});
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.open;if(k==null||!S.open)return;if(k==='more')S.open.more=e.target.open;else{const s=new Set(S.open.g);e.target.open?s.add(k):s.delete(k);S.open.g=[...s]}save()},true);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&S.modal){S.modal=null;render();return}
+ const g=S.g;if(S.screen!=='game'||S.modal||!g||!g.cur||g.cur.pick!=null)return;
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
+ const k=+e.key;if(k>=1&&k<=4){const q=qById(g.cur.id),ord=g.cur.ord.filter(x=>q&&x<q.o.length);if(ord[k-1]!=null)answer(ord[k-1])}});
+addEventListener('claude:export',e=>{if($('qlist'))e.detail.setRows('#qlist',bank.map(q=>({'Раздел':top_(q.t).g,'Тема':top_(q.t).n,'Сложность':DIFF[q.d]?.n||'','Вопрос':q.q,'Верный ответ':q.o[q.c],'Варианты':q.o.join(' / ')})))});
+
+function start(d){d=d||{};
+ if(d.v===2&&Array.isArray(d.topics)&&Array.isArray(d.bank)){topics=d.topics;bank=d.bank}
+ else{topics=ls.get('fq9.topics',null);bank=ls.get('fq9.bank',null);
+  if(!Array.isArray(topics)||!Array.isArray(bank)){
+   topics=builtTopics();bank=builtIn();
+   const old=Array.isArray(d.bank)?d.bank:ls.get('fq8.bank',null);
+   if(Array.isArray(old))old.forEach(q=>{if(!q||typeof q.id!=='string'||q.id[0]!=='c')return;const t=OLDMAP[q.t]||q.t;if(topics.some(x=>x.id===t))bank.push({...q,t})});
+   saveTopics();saveBank()}}
+ let s=d.v===2?d.S:ls.get('fq9.state',null);
+ if(!s||!s.cfg||!Array.isArray(s.teams)||!s.teams.length){s=fresh();const o=d.S||ls.get('fq8.state',null);
+  if(o&&Array.isArray(o.teams)&&o.teams.length)s.teams=o.teams.map((t,i)=>({name:String(t.name||`Команда ${i+1}`),color:t.color||COLORS[i%COLORS.length]}))}
+ s.cfg={...defCfg(),...s.cfg};s.cfg.topics=(s.cfg.topics||[]).filter(id=>topics.some(t=>t.id===id));
+ s.ed={tab:'q',t:'all',d:'all',s:'',...(s.ed||{})};if(s.ed.t!=='all'&&!topics.some(t=>t.id===s.ed.t))s.ed.t='all';
+ s.modal=null;if(s.screen==='teams')s.screen='setup';s.open=s.open&&Array.isArray(s.open.g)?s.open:{g:[G1],more:false};if(s.g&&s.g.wheel)s.g.wheel.busy=false;
+ S=s;
+ window.claude?.hot?.snapshot?.(()=>({v:2,S,bank,topics}));
+ render()}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
